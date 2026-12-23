@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务 - 机场省钱网</title>
+  <meta name="description" content="解决Windows端浏览器正常但终端报错、异常退出后无法上网以及系统代理与TUN模式、WSL2、内网VPN冲突的实用指南。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F213E">
+  <link rel="canonical" href="https://jichangshengqian.top/questions/sq-15-windows-proxy-tun-conflict-fix/">
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="机场省钱网">
+  <meta property="og:title" content="Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务 - 机场省钱网">
+  <meta property="og:description" content="解决Windows端浏览器正常但终端报错、异常退出后无法上网以及系统代理与TUN模式、WSL2、内网VPN冲突的实用指南。">
+  <meta property="og:url" content="https://jichangshengqian.top/questions/sq-15-windows-proxy-tun-conflict-fix/">
+  <meta property="og:image" content="https://jichangshengqian.top/assets/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务 - 机场省钱网">
+  <meta name="twitter:description" content="解决Windows端浏览器正常但终端报错、异常退出后无法上网以及系统代理与TUN模式、WSL2、内网VPN冲突的实用指南。">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"机场省钱网","url":"https://jichangshengqian.top","logo":"https://jichangshengqian.top/assets/logo.svg","email":"contact@jichangshengqian.top"},{"@type":"WebSite","name":"机场省钱网","url":"https://jichangshengqian.top","description":"机场省钱网围绕机场推荐、2027机场推荐、机场排行榜、机场测评、便宜机场推荐、好用机场推荐、梯子推荐、2027梯子推荐、机场价格对比与机场线路推荐十大主题，提供 23 家统一档案、20 篇核心研究问题、低预算风险专题、IEPL/IPLC 与 VLESS/Reality 技术指南、AI 工具导航及六端客户端教程。"},{"@type":"Article","name":"Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务 - 机场省钱网","url":"https://jichangshengqian.top/questions/sq-15-windows-proxy-tun-conflict-fix/","description":"解决Windows端浏览器正常但终端报错、异常退出后无法上网以及系统代理与TUN模式、WSL2、内网VPN冲突的实用指南。"},{"@type":"Article","headline":"Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务","description":"解决Windows端浏览器正常但终端报错、异常退出后无法上网以及系统代理与TUN模式、WSL2、内网VPN冲突的实用指南。","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"机场省钱网"},"publisher":{"@type":"Organization","name":"机场省钱网","logo":{"@type":"ImageObject","url":"https://jichangshengqian.top/assets/logo.svg"}},"mainEntityOfPage":"https://jichangshengqian.top/questions/sq-15-windows-proxy-tun-conflict-fix/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows电脑正常关闭客户端后还是不能上网怎么办？","acceptedAnswer":{"@type":"Answer","text":"这通常是因为客户端在系统关机或崩溃前没来得及注销“系统代理”设置，浏览器仍在尝试把请求发给一个已经关闭的本地端口（如 127.0.0.1:7890）。解决方法很简单：进入 Windows 设置 → 网络和 Internet → 代理 → 手动设置代理 → 将“使用代理服务器”开关关闭并保存，无需重启电脑通常即可立即恢复直连。"}},{"@type":"Question","name":"打开TUN模式时提示权限不足或创建虚拟网卡失败怎么办？","acceptedAnswer":{"@type":"Answer","text":"在 Windows 上创建和配置虚拟网卡涉及底层路由表改动，通常需要以“管理员身份”运行客户端或正确安装客户端自带的服务模式辅助组件。另外，某些第三方安全软件可能会拦截驱动安装，检查安全中心日志并确认下载的是官方原版客户端后再重新授权启动即可。"}},{"@type":"Question","name":"怎么让Windows系统的某些应用（比如Microsoft Store）也能正常走代理？","acceptedAnswer":{"@type":"Answer","text":"部分 UWP 应用默认受到 Windows 本地回环隔离限制，无法访问 127.0.0.1 上的本地代理端口。你可以在较新客户端提供的“UWP 回环解除”辅助工具中勾选对应应用，或者在需要时临时改用 TUN 虚拟网卡模式接管流量，这样就能绕过应用层回环限制。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"研究首页","item":"https://jichangshengqian.top/"},{"@type":"ListItem","position":2,"name":"最新文章","item":"https://jichangshengqian.top/articles/"},{"@type":"ListItem","position":3,"name":"SQ-15","item":"https://jichangshengqian.top/questions/sq-15-windows-proxy-tun-conflict-fix/"}]}]}</script>
+</head>
+<body data-root-prefix="../../">
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="mobile-topbar">
+    <a class="mobile-brand" href="/">
+      <img src="../../favicon.svg" alt="机场省钱网图标" width="30" height="30" decoding="async">
+      <span>机场省钱网</span>
+    </a>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-controls="site-sidebar" aria-expanded="false">菜单导航</button>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="sidebar" aria-label="全站主导航">
+      <div class="sidebar-header">
+        <a class="sidebar-logo" href="/">
+          <img src="../../assets/logo.svg" alt="机场省钱网" width="196" height="40" decoding="async">
+        </a>
+        <button type="button" id="sidebar-close" class="sidebar-close" aria-label="关闭导航">关闭</button>
+      </div>
+      <div class="sidebar-meta">23 家档案与测评 · 52 篇长文 · AI 与六端教程</div>
+      <nav class="sidebar-nav">
+        <div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>研究与档案</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/">研究首页</a></li><li><a class="nav-link" href="/recommend/">机场推荐</a></li><li><a class="nav-link" href="/rankings/">2027机场排行榜</a></li><li><a class="nav-link" href="/reviews/">机场深度测评</a></li><li><a class="nav-link active" href="/articles/" aria-current="page">最新文章</a></li><li><a class="nav-link" href="/brands/">23家机场品牌档案</a></li><li><a class="nav-link" href="/pricing/">机场价格与套餐</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>专项筛选专题</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/specials/free-airport/">免费机场</a></li><li><a class="nav-link" href="/specials/one-yuan/">一元机场</a></li><li><a class="nav-link" href="/specials/one-cent/">一分机场</a></li><li><a class="nav-link" href="/budget/">便宜机场</a></li><li><a class="nav-link" href="/specials/best-value/">高性价比机场</a></li><li><a class="nav-link" href="/specials/reliable-picks/">好用机场推荐</a></li><li><a class="nav-link" href="/specials/2027-proxy-picks/">2027梯子推荐</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>专线与协议工程</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/tech/">专线技术研究</a></li><li><a class="nav-link" href="/tech/iepl/">IEPL技术</a></li><li><a class="nav-link" href="/tech/iplc/">IPLC技术</a></li><li><a class="nav-link" href="/tech/vless/">VLESS协议研究</a></li><li><a class="nav-link" href="/tech/reality/">Reality协议研究</a></li><li><a class="nav-link" href="/tech/speed-stability/">跨境测速与稳态基准</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span>AI与客户端工具</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/ai-tools/">AI工具导航</a></li><li><a class="nav-link" href="/ai-tutorials/">AI工具深度教程</a></li><li><a class="nav-link" href="/clients/">客户端教程中心</a></li><li><a class="nav-link" href="/clients/windows/">Windows教程</a></li><li><a class="nav-link" href="/clients/macos/">macOS教程</a></li><li><a class="nav-link" href="/clients/linux/">Linux教程</a></li><li><a class="nav-link" href="/clients/android/">Android教程</a></li><li><a class="nav-link" href="/clients/ios/">iOS教程</a></li><li><a class="nav-link" href="/clients/ipados/">iPadOS教程</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>优惠核算与透明准则</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/coupons/">优惠码与成本核算</a></li><li><a class="nav-link" href="/about/">评测标准与推广披露</a></li><li><a class="nav-link" href="/faq/">常见问题与免责说明</a></li></ul>
+    </div>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        <div class="article-shell">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="/">研究首页</a><span aria-hidden="true">/</span><a href="/articles/">最新文章</a><span aria-hidden="true">/</span><span aria-current="page">SQ-15</span></nav>
+<article>
+  <header class="page-header">
+    <span class="page-eyebrow">SQ-15 · 测速与客户端实务</span>
+    <h1>Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务</h1>
+    <p class="page-lead">掌握系统代理与TUN的边界和残留清理方法，告别Windows端玄学断网。</p>
+    <div class="article-meta">
+      <span>作者：机场省钱网编辑部</span>
+      <span>发布日期：2026-12-21</span>
+      <span>所属栏目：测速与客户端实务</span>
+      <span>结构：3 个独立小节 + 3 个独立 FAQ</span>
+    </div>
+  </header>
+  <section class="geo-answer-box" aria-label="核心结论速览">
+  <div class="geo-answer-label">GEO 直接答案 · 核心结论</div>
+  <p class="geo-answer-summary">解决Windows端浏览器正常但终端报错、异常退出后无法上网以及系统代理与TUN模式、WSL2、内网VPN冲突的实用指南。</p>
+  
+</section>
+  <div class="article-grid">
+    <div class="article-main">
+      <div class="article-paper"><section class="article-chapter article-section" id="sec-sq15-1">
+  <h2>系统代理和TUN虚拟网卡分别适合什么场景</h2>
+  <p>在 Windows 上配置代理客户端时，新手最常困惑的两个开关就是“系统代理”和“TUN 模式（虚拟网卡）”。系统代理本质上是在 Windows 网络设置里登记一个本地 HTTP/SOCKS 端口，只对主动读取系统设置的软件（如 Chrome、Edge 等浏览器）生效，资源开销极小；但不少桌面程序、游戏启动器和命令行终端默认忽略系统代理，导致“浏览器能开、终端连不上”。</p>
+<p>TUN 模式则会创建一张虚拟网卡来接管整机 IP 层流量，几乎所有桌面应用和命令行工具都能自动覆盖，但在没有配好绕过规则时，也更容易与公司内网 VPN、虚拟机网桥或局域网共享产生路由冲突。</p>
+</section>
+<section class="article-chapter article-section" id="sec-sq15-2">
+  <h2>三步排查并清理Windows端常见代理残留与冲突</h2>
+  <p>遇到“关掉客户端后所有网页都打不开”或“开发终端拉包报连接被拒绝”，可以按下面三步快速修复：</p><ul><li>清理异常残留端口：打开 Windows“设置 → 网络和 Internet → 代理”，关闭“使用代理服务器”或重新打开客户端并正常退出一次，确保端口设置还原。</li><li>区分浏览器与终端：如果仅日常浏览，关闭 TUN 只用系统代理最省心；需要让 git/npm/curl 走代理时，可在终端按需设置 HTTP_PROXY/HTTPS_PROXY 变量，或确认管理员权限下开启 TUN。</li><li>与 WSL2 或内网 VPN 共存：提前将公司内网网段、本地 Docker 和 127.0.0.1 加入直连绕过列表（NO_PROXY / bypass），避免内网域名被错误送入代理通道。</li></ul>
+</section>
+<section class="article-chapter article-section" id="sec-sq15-3">
+  <h2>避免为了省事长期开启全局模式浪费流量</h2>
+  <p>不少 Windows 用户遇到某个软件打不开就直接把分流模式切到“全局”，结果忘了切回，导致后台系统更新、网盘同步和高清视频全部从跨境节点绕行，不仅速度变慢，还可能在一晚之间耗尽低预算套餐的大半个月流量。日常始终保持“规则分流”为主，确有个别软件未命中时再补一条针对性规则或临时切换，才是兼顾流畅与省钱的正确做法。</p>
+</section></div>
+      <section class="faq-section" id="page-faq">
+  <h2>本文独立 FAQ</h2>
+  <div class="faq-list"><details class="faq-acc" open>
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">Windows电脑正常关闭客户端后还是不能上网怎么办？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">这通常是因为客户端在系统关机或崩溃前没来得及注销“系统代理”设置，浏览器仍在尝试把请求发给一个已经关闭的本地端口（如 127.0.0.1:7890）。解决方法很简单：进入 Windows 设置 → 网络和 Internet → 代理 → 手动设置代理 → 将“使用代理服务器”开关关闭并保存，无需重启电脑通常即可立即恢复直连。</p>
+  </div>
+</details>
+<details class="faq-acc">
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">打开TUN模式时提示权限不足或创建虚拟网卡失败怎么办？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">在 Windows 上创建和配置虚拟网卡涉及底层路由表改动，通常需要以“管理员身份”运行客户端或正确安装客户端自带的服务模式辅助组件。另外，某些第三方安全软件可能会拦截驱动安装，检查安全中心日志并确认下载的是官方原版客户端后再重新授权启动即可。</p>
+  </div>
+</details>
+<details class="faq-acc">
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">怎么让Windows系统的某些应用（比如Microsoft Store）也能正常走代理？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">部分 UWP 应用默认受到 Windows 本地回环隔离限制，无法访问 127.0.0.1 上的本地代理端口。你可以在较新客户端提供的“UWP 回环解除”辅助工具中勾选对应应用，或者在需要时临时改用 TUN 虚拟网卡模式接管流量，这样就能绕过应用层回环限制。</p>
+  </div>
+</details></div>
+</section>
+      <section class="content-card" id="related-topics">
+  <h2>相关专题内链</h2>
+  <div class="related-links">
+    <a class="btn btn-secondary btn-sm" href="/clients/windows/">查看Windows完整教程</a><a class="btn btn-secondary btn-sm" href="/clients/">返回客户端教程中心</a><a class="btn btn-secondary btn-sm" href="/tech/vless/">了解VLESS协议研究</a>
+  </div>
+</section>
+    </div>
+    <aside class="article-aside" aria-label="文章目录与快捷操作">
+  <div class="article-aside-inner">
+    <nav class="page-toc" aria-label="本页内容目录">
+  <details class="toc-drawer" open>
+    <summary class="page-toc-title">本页内容目录<span class="toc-count">5 节</span></summary>
+    <ul class="page-toc-list"><li><a href="#sec-sq15-1"><span class="toc-idx">01</span><span>系统代理和TUN虚拟网卡分别适合什么场景</span></a></li><li><a href="#sec-sq15-2"><span class="toc-idx">02</span><span>三步排查并清理Windows端常见代理残留与冲突</span></a></li><li><a href="#sec-sq15-3"><span class="toc-idx">03</span><span>避免为了省事长期开启全局模式浪费流量</span></a></li><li><a href="#page-faq"><span class="toc-idx">04</span><span>独立 FAQ</span></a></li><li><a href="#related-topics"><span class="toc-idx">05</span><span>相关站内链接</span></a></li></ul>
+  </details>
+</nav>
+    
+  </div>
+</aside>
+  </div>
+</article>
+</div>
+      </main>
+
+      <footer class="site-footer" role="contentinfo">
+        <div class="footer-inner">
+          <div class="footer-brand-row">
+            <div>
+              <img src="../../assets/logo.svg" alt="机场省钱网" width="190" height="39" loading="lazy" decoding="async">
+              <p class="footer-intro">机场省钱网是一站式跨境网络选型与成本核算资料库，围绕 2027 机场推荐、梯子推荐、便宜梯子与高性价比方案对比、23 家品牌统一档案、专线协议技术、AI 工具导航与六端客户端教程持续更新，帮助用户避开营销话术、控制订阅成本。</p>
+            </div>
+            <div class="footer-disclosure">
+              推广与数据披露：本站部分品牌入口包含商业合作推广链接，用户通过站内跳转完成订阅可能会为本站带来佣金支持，但不会增加您的标价成本。所有价格均为提交资料中的参考起步价（非实时报价），所有线路与协议标注尚未经独立实验室连续实测，请以各品牌官网实时页面为准。
+            </div>
+          </div>
+
+          <nav class="footer-grid" aria-label="页脚站内导航">
+            <section class="footer-col"><h3>机场推荐与品牌档案</h3><ul><li><a href="/recommend/">2027机场推荐</a></li><li><a href="/rankings/">机场排行榜</a></li><li><a href="/brands/">23家机场品牌档案</a></li><li><a href="/reviews/">机场深度测评</a></li><li><a href="/pricing/">机场价格与套餐</a></li><li><a href="/budget/">便宜机场推荐</a></li><li><a href="/coupons/">优惠码与成本核算</a></li></ul></section>
+<section class="footer-col"><h3>技术研究</h3><ul><li><a href="/tech/iepl/">IEPL技术</a></li><li><a href="/tech/iplc/">IPLC技术</a></li><li><a href="/tech/vless/">VLESS协议</a></li><li><a href="/tech/reality/">Reality协议</a></li><li><a href="/tech/speed-stability/">跨境测速</a></li><li><a href="/tech/">网络稳定性研究</a></li><li><a href="/tech/troubleshooting/">网络故障诊断</a></li></ul></section>
+<section class="footer-col"><h3>AI与客户端教程</h3><ul><li><a href="/ai-tools/">AI工具导航</a></li><li><a href="/ai-tutorials/">AI深度教程</a></li><li><a href="/clients/windows/">Windows教程</a></li><li><a href="/clients/macos/">macOS教程</a></li><li><a href="/clients/linux/">Linux教程</a></li><li><a href="/clients/android/">Android教程</a></li><li><a href="/clients/ios/">iOS教程</a></li><li><a href="/clients/ipados/">iPadOS教程</a></li></ul></section>
+<section class="footer-col"><h3>关于与治理</h3><ul><li><a href="/articles/">最新原创文章</a></li><li><a href="/specials/free-airport/">免费/一元/一分专题</a></li><li><a href="/about/">关于本站</a></li><li><a href="/about/#data-rules">评测标准</a></li><li><a href="/about/#disclosure">商业合作声明</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/disclaimer/">免责声明</a></li><li><a href="/about/#contact">联系方式</a></li></ul></section>
+          </nav>
+
+          <div class="footer-bottom">
+            <span>© <span data-current-year>2026</span> 机场省钱网 · 保留所有权利</span>
+            <span>联系邮箱：contact@jichangshengqian.top · 全站 168 个可索引页面 · 客观披露与理性比价</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

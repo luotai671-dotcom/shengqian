@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 客户端教程：安装步骤、订阅导入、节点选择与故障排查 - 机场省钱网</title>
+  <meta name="description" content="面向 Windows 10 与 Windows 11 的客户端实操指南，覆盖客户端选择、安装包校验、订阅导入、节点选择、系统代理与 TUN 设置、连接测试、常见故障排查及干净卸载步骤。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F213E">
+  <link rel="canonical" href="https://jichangshengqian.top/clients/windows/">
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="机场省钱网">
+  <meta property="og:title" content="Windows 客户端教程：安装步骤、订阅导入、节点选择与故障排查 - 机场省钱网">
+  <meta property="og:description" content="面向 Windows 10 与 Windows 11 的客户端实操指南，覆盖客户端选择、安装包校验、订阅导入、节点选择、系统代理与 TUN 设置、连接测试、常见故障排查及干净卸载步骤。">
+  <meta property="og:url" content="https://jichangshengqian.top/clients/windows/">
+  <meta property="og:image" content="https://jichangshengqian.top/assets/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Windows 客户端教程：安装步骤、订阅导入、节点选择与故障排查 - 机场省钱网">
+  <meta name="twitter:description" content="面向 Windows 10 与 Windows 11 的客户端实操指南，覆盖客户端选择、安装包校验、订阅导入、节点选择、系统代理与 TUN 设置、连接测试、常见故障排查及干净卸载步骤。">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"机场省钱网","url":"https://jichangshengqian.top","logo":"https://jichangshengqian.top/assets/logo.svg","email":"contact@jichangshengqian.top"},{"@type":"WebSite","name":"机场省钱网","url":"https://jichangshengqian.top","description":"机场省钱网围绕机场推荐、2027机场推荐、机场排行榜、机场测评、便宜机场推荐、好用机场推荐、梯子推荐、2027梯子推荐、机场价格对比与机场线路推荐十大主题，提供 23 家统一档案、20 篇核心研究问题、低预算风险专题、IEPL/IPLC 与 VLESS/Reality 技术指南、AI 工具导航及六端客户端教程。"},{"@type":"WebPage","name":"Windows 客户端教程：安装步骤、订阅导入、节点选择与故障排查 - 机场省钱网","url":"https://jichangshengqian.top/clients/windows/","description":"面向 Windows 10 与 Windows 11 的客户端实操指南，覆盖客户端选择、安装包校验、订阅导入、节点选择、系统代理与 TUN 设置、连接测试、常见故障排查及干净卸载步骤。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows 电脑开启代理后，局域网里的打印机、NAS 或公司内网 OA 突然打不开怎么办？","acceptedAnswer":{"@type":"Answer","text":"这种情况通常说明私有局域网网段或内网域名被意外送进了代理通道，而远端节点根本无法解析你身边的内网设备地址。处理时按三步排查：第一，确认客户端工作在“规则模式”而非全局模式，并在分流设置中检查是否保留了私有地址段（如常见局域网网段和本机回环地址）直连；第二，打开 Windows 设置里的代理绕过文本框，把公司内网域名后缀、NAS 局域网地址与打印机 IP 明确加入例外列表，保存后重新加载浏览器页面；第三，如果开启了 TUN 虚拟网卡，确认已将内网网段排除在路由接管范围之外，并在命令行检查是否存在未配置排除列表的全局代理环境变量。该方法适合日常混合办公环境，但涉及企业严格管控的安全网关时仍需遵守所在单位的网络管理要求。"}},{"@type":"Question","name":"如果我在 Windows 电脑上同时装了两款代理客户端做备份，怎样避免端口和自启动互相冲突？","acceptedAnswer":{"@type":"Answer","text":"保留一款主力客户端外加一款备用工具本身是合理的容错做法，关键在于遵循“不同时运行、不争抢同一端口、不重复注册服务”的隔离原则。实操时可以先给主力工具分配默认混合端口，再手动将备用工具的监听端口改到另一组不重复的高位数字，并把备用工具的“开机自启”“自动接管系统代理”以及“TUN 服务模式”全部设为关闭。每次确实需要切换测试备用客户端前，先在主力软件内依次关闭系统代理和 TUN 开关，并确认托盘已彻底退出，再启动备用软件进行核验。这样既能随时对比两套内核的兼容性，又能防止两个后台进程抢占端口或互相覆盖系统代理注册表项，尤其适合需要在 v2rayN 与 Clash Verge Rev 之间对照排查节点问题的用户。"}},{"@type":"Question","name":"怎么快速判断 Windows 连接 Reality 节点失败，是因为系统时间误差还是安全软件拦截？","acceptedAnswer":{"@type":"Answer","text":"这两种原因在报错现象上比较接近，但通过观察日志关键词和做一次对照切换就能迅速区分。首先打开 Windows 的“日期和时间”设置，点击一次立即同步并确认时区设置无误，因为加密握手对时钟偏差极其敏感，若原本显示偏差超过常规容忍区间，校准后再重连往往立刻恢复；如果校准时间后依然失败，再打开客户端的运行日志查看具体报错类型：若提示握手被本地重置、内核文件丢失或服务启动即退出，通常是安全软件误杀或拦截了子进程，可前往安全中心拦截历史里核对刚被隔离的文件名；若提示远端连接超时或目标站点回落异常，则多半属于节点地址变更、宽带阻断或协议参数填写不匹配。排查时务必先核实软件官方来源无误，不要为了排错盲目关闭整机防护。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"研究首页","item":"https://jichangshengqian.top/"},{"@type":"ListItem","position":2,"name":"客户端教程中心","item":"https://jichangshengqian.top/clients/"},{"@type":"ListItem","position":3,"name":"Windows 客户端教程","item":"https://jichangshengqian.top/clients/windows/"}]}]}</script>
+</head>
+<body data-root-prefix="../../">
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="mobile-topbar">
+    <a class="mobile-brand" href="/">
+      <img src="../../favicon.svg" alt="机场省钱网图标" width="30" height="30" decoding="async">
+      <span>机场省钱网</span>
+    </a>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-controls="site-sidebar" aria-expanded="false">菜单导航</button>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="sidebar" aria-label="全站主导航">
+      <div class="sidebar-header">
+        <a class="sidebar-logo" href="/">
+          <img src="../../assets/logo.svg" alt="机场省钱网" width="196" height="40" decoding="async">
+        </a>
+        <button type="button" id="sidebar-close" class="sidebar-close" aria-label="关闭导航">关闭</button>
+      </div>
+      <div class="sidebar-meta">23 家档案与测评 · 52 篇长文 · AI 与六端教程</div>
+      <nav class="sidebar-nav">
+        <div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>研究与档案</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/">研究首页</a></li><li><a class="nav-link" href="/recommend/">机场推荐</a></li><li><a class="nav-link" href="/rankings/">2027机场排行榜</a></li><li><a class="nav-link" href="/reviews/">机场深度测评</a></li><li><a class="nav-link" href="/articles/">最新文章</a></li><li><a class="nav-link" href="/brands/">23家机场品牌档案</a></li><li><a class="nav-link" href="/pricing/">机场价格与套餐</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>专项筛选专题</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/specials/free-airport/">免费机场</a></li><li><a class="nav-link" href="/specials/one-yuan/">一元机场</a></li><li><a class="nav-link" href="/specials/one-cent/">一分机场</a></li><li><a class="nav-link" href="/budget/">便宜机场</a></li><li><a class="nav-link" href="/specials/best-value/">高性价比机场</a></li><li><a class="nav-link" href="/specials/reliable-picks/">好用机场推荐</a></li><li><a class="nav-link" href="/specials/2027-proxy-picks/">2027梯子推荐</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>专线与协议工程</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/tech/">专线技术研究</a></li><li><a class="nav-link" href="/tech/iepl/">IEPL技术</a></li><li><a class="nav-link" href="/tech/iplc/">IPLC技术</a></li><li><a class="nav-link" href="/tech/vless/">VLESS协议研究</a></li><li><a class="nav-link" href="/tech/reality/">Reality协议研究</a></li><li><a class="nav-link" href="/tech/speed-stability/">跨境测速与稳态基准</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span>AI与客户端工具</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/ai-tools/">AI工具导航</a></li><li><a class="nav-link" href="/ai-tutorials/">AI工具深度教程</a></li><li><a class="nav-link" href="/clients/">客户端教程中心</a></li><li><a class="nav-link active" href="/clients/windows/" aria-current="page">Windows教程</a></li><li><a class="nav-link" href="/clients/macos/">macOS教程</a></li><li><a class="nav-link" href="/clients/linux/">Linux教程</a></li><li><a class="nav-link" href="/clients/android/">Android教程</a></li><li><a class="nav-link" href="/clients/ios/">iOS教程</a></li><li><a class="nav-link" href="/clients/ipados/">iPadOS教程</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>优惠核算与透明准则</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/coupons/">优惠码与成本核算</a></li><li><a class="nav-link" href="/about/">评测标准与推广披露</a></li><li><a class="nav-link" href="/faq/">常见问题与免责说明</a></li></ul>
+    </div>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        <div class="article-shell">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="/">研究首页</a><span aria-hidden="true">/</span><a href="/clients/">客户端教程中心</a><span aria-hidden="true">/</span><span aria-current="page">Windows 客户端教程</span></nav>
+<header class="page-header">
+  <span class="page-eyebrow">Windows 教程中心 · 桌面端</span>
+  <h1>Windows 客户端教程：安装步骤、订阅导入、节点选择与故障排查</h1>
+  <p class="page-lead">Windows 环境软件生态庞杂，浏览器代理、桌面应用与命令行终端各自遵循不同网络入口。本指南按选型、安装、导入、测试、排错到卸载的完整周期拆解操作要点，帮助你把免费开源工具一次配稳、避免流量误耗与系统冲突。</p>
+</header>
+<div class="client-meta-strip">
+  <div>
+    <h2>适用系统及版本</h2>
+    <p>Windows 10 (22H2 及以上) / Windows 11 (x64 / ARM64)</p>
+  </div>
+  <div>
+    <h2>配置前准备条件</h2>
+    <ul><li>确认当前电脑的处理器架构（主流台式机与笔记本为 x64，部分骁龙平台轻薄本为 ARM64），避免下错安装包导致启动报错。</li><li>准备一个已开通且在有效期内、支持 VLESS 或其他现代协议的机场订阅地址，同时确认服务商面板中该订阅的重置规则与并发设备上限。</li><li>确保操作系统日期、时间与所在时区保持自动同步，因为 Reality 等现代加密握手对本地时钟误差非常敏感。</li><li>安装新客户端前，记录并关闭旧版代理软件的系统代理、开机自启与虚拟网卡开关，减少端口抢占和路由残留风险。</li><li>使用具备常规应用安装权限的账户；若后续需要启用 TUN 虚拟网卡模式，请提前确认自己拥有管理员提权权限。</li></ul>
+  </div>
+</div>
+<div class="article-grid">
+  <div class="article-main">
+    <div class="article-paper"><section class="article-chapter article-section" id="win-select">
+  <h2>一、客户端选择：分清图形外壳与底层转发内核</h2>
+  <p>挑 Windows 客户端时，最容易踩的坑是把“界面软件”与“底层代理内核”混为一谈，或者顺手从搜索引擎广告位下载早已停止维护的旧版本。目前主流方案通常采用前后端分离设计：图形界面负责订阅托管、分组展示与开关控制，真正解析 VLESS、Reality、Trojan 等协议参数并执行分流转发的是底层内核。只要底层内核版本落后，哪怕订阅链接本身完全有效，依然会频繁出现解析失败或握手超时。</p>
+<p>从省钱和长期维护的角度看，优先选择持续活跃、公开源代码且免费发布的客户端就已足够，没必要为所谓的“定制破解壳”付费或承担捆绑木马的风险。选择时应以协议兼容性、规则维护便利性以及日志排查清晰度为主要依据，而不是单看界面皮肤是否花哨。</p><ul><li>若你是第一次配置桌面端代理，优先选择规则订阅开箱即用的 Clash Verge Rev，能明显降低手动写分流规则的门槛。</li><li>若服务商最新节点依赖较新的 Xray 或 sing-box 协议特性，安装后先进入内核管理页核对内核版本号，必要时单独更新内核。</li><li>同一台电脑不建议同时让两款以上客户端常驻后台，保留一款主力工具与一份离线配置备份最为稳妥。</li></ul><div class="table-wrap" style="margin-top:12px;"><table class="data-table"><thead><tr><th>客户端代表</th><th>常见搭配内核</th><th>操作与交互特点</th><th>适配日常场景</th></tr></thead><tbody><tr><td>Clash Verge Rev</td><td>mihomo 内核</td><td>规则分组清晰、界面规整、支持配置覆写</td><td>日常网页检索、办公软件与国内直连分流</td></tr><tr><td>v2rayN</td><td>Xray-core / sing-box</td><td>参数透明、日志直观、内核切换灵活</td><td>需要核对协议细节或自行排查连接报错的用户</td></tr><tr><td>sing-box 桌面端</td><td>sing-box 原生内核</td><td>配置结构统一、资源占用克制、偏规范化</td><td>习惯与 Linux 端共用配置逻辑的进阶用户</td></tr></tbody></table></div>
+</section>
+<section class="article-chapter article-section" id="win-install">
+  <h2>二、安装步骤：来源核验、路径选择与系统放行</h2>
+  <p>获取安装包时，务必只从开发者官方代码仓库的发布页面下载，避开不明网盘分享、聊天群转发文件以及带有强制下载器的第三方软件站。下载页面通常同时提供安装器版本与便携压缩包版本：普通办公电脑建议选用常规安装版以方便管理卸载记录；经常在多台设备间迁移配置或希望保持目录独立的用户，可以选用便携版并把文件夹固定放在个人非系统盘中。</p>
+<p>文件落盘后不要急着双击运行。先查看发布页附带的哈希校验值，使用系统内置的 PowerShell 校验命令核对文件完整性，确认下载过程没有损坏且未被中间环节替换。安装目录建议保持纯英文和数字字符，避免中文、空格或受限的系统保护路径引发子进程写入缓存失败、日志无法生成等隐性问题。</p><ul><li>双击安装前先彻底退出旧版工具，打开任务管理器确认后台没有残留的同名内核进程仍在监听本地端口。</li><li>若 Windows Defender SmartScreen 弹出“未知发布者”警告，在确认来源确实是官方仓库且哈希匹配后，点击“更多信息”再选择放行，切勿永久关闭整机杀毒防护。</li><li>如果部分安全软件误报拦截了内核可执行文件，先复核官方发布说明与文件来源，确认无误后再仅为该安装目录添加单条排除规则。</li><li>首次启动后先不要立即开启开机自启或静默托盘运行，等订阅导入、连接测试和分流核验全部顺畅后再按需打开。</li></ul>
+</section>
+<section class="article-chapter article-section" id="win-import">
+  <h2>三、订阅导入：安全拉取与基础规则配置</h2>
+  <p>进入客户端的订阅或配置管理页面后，复制服务商后台提供的专用订阅链接进行导入。需要特别区分“官网登录地址”与“订阅地址”：后者通常含有独立鉴权参数，用来向服务端拉取实时节点清单。切记不要在未核实可信度的在线订阅转换网站里粘贴原始地址，也不要在截图求助时露出来源域名与完整令牌，以免订阅配额被他人盗刷。</p>
+<p>订阅拉取成功后，第一时间检查自动更新周期与默认代理模式。建议把自动更新设为按天或按周触发，既能及时同步节点变更，又不会因为高频请求触发服务商限流。同时将代理模式设为“规则模式”，让国内网站、内网系统、软件更新和云盘同步继续走本地宽带直连，仅将需要跨境访问的请求交给节点转发。这一步能直接避免无效流量损耗，是省钱使用订阅最关键的习惯。</p><ul><li>导入失败提示超时或无法解析时，先检查地址前后是否误带空格、换行或多余引号，并核实电脑系统时间是否已自动校准。</li><li>部分老订阅链接在未开启代理的本地宽带上可能无法直接更新，可先切换手机热点完成一次拉取，或在确认服务商提供的备用订阅域名后重试。</li><li>如果你使用的是自带规则模板的客户端，初次上手先保留默认规则集运行两天，确认稳定后再决定是否补充自定义域名分流条目。</li><li>导入成功后立即在列表里给该配置加上清晰备注（如服务商简称与到期月份），方便后续同时比对多份月付试用订阅。</li></ul>
+</section>
+<section class="article-chapter article-section" id="win-nodes">
+  <h2>四、节点选择：兼顾连接稳定、倍率账本与场景匹配</h2>
+  <p>节点列表加载完毕后，不少新手习惯先点一次全量测速并盲目挑选数字最小的那一项，其实这很容易误判真实体验。客户端界面显示的延迟数值往往只是单次轻量请求往返耗时，并不能完整代表晚高峰持续传输能力，也不会告诉你该节点是否被标记为多倍扣费。更重要的是，如果你经常访问 AI 平台或对账号登录环境敏感，频繁在多个国家地区之间自动跳转反而更容易触发异常风控校验。</p>
+<p>合理的做法是先看清节点名称里的倍率标识与用途说明，把日常网页、视频和工作工具分开管理。普通检索与临时查阅可使用同区域的“自动选择”或故障转移分组；需要固定出口地区的 AI 对话、开发接口或长期登录站点，则单独指定一个常用地区的单倍节点长期保持一致。</p><ul><li>优先筛选标注为一倍计费（或不高于常规标准）的节点作为主力，避免无意间长期挂在高倍率节点上导致月度流量提前耗尽。</li><li>不要在晚高峰连续反复触发全列表高并发测试，既消耗流量配额，也可能引起服务端频率限制而误报大片节点超时。</li><li>如果主力节点出现间歇性卡顿，先在同一地区的其他入口间横向切换，再考虑跨地区更换，减少外部账号的安全验证弹窗。</li><li>遇到需要下载大型安装包、系统镜像或本地游戏更新的任务前，先确认目标域名已走直连，必要时暂停代理开关以保护订阅配额。</li></ul>
+</section>
+<section class="article-chapter article-section" id="win-key-settings">
+  <h2>五、关键设置解释：系统代理、TUN 模式与本地端口</h2>
+  <p>理解客户端核心开关的作用边界，能帮你省去大半盲目排错的时间。Windows 下绝大多数代理问题，都源自把“系统代理”和“TUN 虚拟网卡”的作用混为一谈，或是误开了局域网共享与全局模式。下面按常见场景拆解几项关键设置的实际含义与默认推荐取舍。</p><ul><li>浏览网页与日常办公优先使用“系统代理 + 规则模式”，无需赋予额外底层网卡权限，系统稳定性最高。</li><li>只有遇到终端工具、部分桌面程序或应用商店组件不遵循系统代理时，再评估是否启用 TUN 或单独配置终端环境变量。</li><li>在 PowerShell 或 Git 中按需配置 HTTP_PROXY、HTTPS_PROXY 时，务必同步设定 NO_PROXY 排除 localhost、私有局域网与国内常用域名，避免本地调试服务绕道报错。</li></ul><div class="table-wrap" style="margin-top:12px;"><table class="data-table"><thead><tr><th>设置项名称</th><th>实际工作机制</th><th>推荐日常状态</th><th>需要留意的影响边界</th></tr></thead><tbody><tr><td>系统代理</td><td>向 Windows 写入本地回环代理地址</td><td>日常浏览建议开启</td><td>仅对遵循系统代理的浏览器与软件生效</td></tr><tr><td>TUN 虚拟网卡</td><td>在系统底层创建虚拟网卡接管流量</td><td>按需临时开启</td><td>需管理员或服务模式，易与办公 VPN 冲突</td></tr><tr><td>代理工作模式</td><td>决定流量走规则分流、全量代理还是直连</td><td>固定为规则模式</td><td>全局模式会让国内视频和更新大量耗费流量</td></tr><tr><td>混合监听端口</td><td>在同一本地端口同时受理 HTTP 与 SOCKS</td><td>保持默认本地回环</td><td>若被其他开发工具占用可改为其他高位端口</td></tr><tr><td>允许局域网连接</td><td>允许同 Wi-Fi 下其他设备连入本机端口</td><td>个人电脑建议关闭</td><td>开启后若防火墙放行过宽会带来误连风险</td></tr></tbody></table></div>
+</section>
+<section class="article-chapter article-section" id="win-test">
+  <h2>六、连接测试：由内向外的四步连通核验</h2>
+  <p>切完节点开关后，不要直接打开几十个网页标签并发刷新，而是采用由浅入深的验证顺序确认“本地、分流、出口、目标业务”四层是否都工作正常。第一步先验证本地直连：打开一个常见的国内门户或搜索站，观察加载是否保持流畅、没有绕行到陌生地区节点导致需要重新验证。这一步能确认规则分流已经起效。</p>
+<p>第二步打开目标海外常规网页，确认页面静态资源与图片能完整渲染，而不是卡在半加载状态。第三步打开客户端的连接日志或实时流量面板，观察刚刚访问的国内域名是否标明走直连分支、海外域名是否标明走代理分支。第四步若你是为了远程开发或使用 AI 工具，再打开命令行窗口执行一次轻量请求或在无痕浏览器窗口测试登录界面，确认区域一致性与证书校验无异常。</p><ul><li>验证期间每次只改动一个参数（比如只切换一个节点或只开关一次 TUN），这样一旦出问题能立刻确定是哪一步引起的。</li><li>若出现“浏览器正常但终端报错”，通常不是节点故障，而是终端进程没有读取系统代理环境变量或缺少回环豁免。</li><li>记录自己在工作日晚上常用时段的真实使用体感（如网页打开是否顺畅、视频是否频繁缓冲），比单纯截图单次测速数字更有参考价值。</li><li>测试 UWP 或微软商店应用时若发现无法联网，先核对其是否受到系统回环隔离限制，可在客户端内置工具中针对性添加豁免。</li></ul>
+</section>
+<section class="article-chapter article-section" id="win-troubleshoot">
+  <h2>七、常见故障排查：从无网恢复到冲突隔离</h2>
+  <p>桌面端最让人焦虑的故障，往往是“代理客户端一关或闪退，整台电脑突然打不开任何网页”。遇到这种情况先别急着重装系统或反复卸载重装客户端，第一步进入 Windows 网络设置里的代理页面，检查“使用代理服务器”开关是否被异常残留在了开启状态；将其关闭并确认地址栏清空后，绝大多数国内网页会立刻恢复正常。</p>
+<p>如果是“客户端显示已连接，但目标网页始终提示超时”，则按时间、端口、规则、节点四层逐项排查。先确认系统时钟同步无误；再看客户端日志提示的是本地端口监听失败还是远端握手超时；接着刷新系统 DNS 缓存并核查目标域名有没有被误写入直连规则；最后尝试切换不同地区或不同协议分支的节点做交叉对比。</p><ul><li>提示端口被占用时，可能是上次崩溃后的旧内核进程尚未退出，或被其他开发代理工具占用，先在任务管理器清理残留进程，或者更改客户端混合监听端口。</li><li>开启 TUN 后整机断网，首先检查是否同时运行着企业办公 VPN、校园网拨号插件或第三方游戏加速器，两套虚拟网卡争抢默认路由时必须关闭其一。</li><li>使用 WSL2 的开发者若在子系统内无法访问宿主机代理端口，先核对当前 WSL 网络模式配置以及防火墙是否允许来自虚拟网段的本地入站请求。</li><li>遇到单个海外站点打不开而其他站点正常时，优先排查浏览器旧缓存、Cookie 冲突或目标站点对当前共享出口地区的风控限制，不必盲目重装客户端。</li></ul>
+</section>
+<section class="article-chapter article-section" id="win-update-uninstall">
+  <h2>八、更新与卸载：安全升级与不留残留的清理流程</h2>
+  <p>保持客户端与底层内核处于较新维护版本，能及时修复已知的兼容问题与安全隐患，但升级前应养成先备份的习惯。进入客户端的设置或本地配置目录，将当前可用的订阅列表、自定义覆写规则以及个人分流条目导出到独立的备份文件夹；确认备份完整后，再从官方发布页下载新版安装包执行覆盖升级，或使用客户端内置的受信任更新入口。</p>
+<p>当你决定更换主力工具或彻底停止使用时，千万不要直接删除桌面快捷方式或粗暴删掉安装文件夹。因为启用过系统代理、开机自启或 TUN 服务模式的客户端，会在 Windows 注册表、服务列表和网络适配器中留下配置项，直接删文件反而容易导致重启后无法正常上网或残留报错弹窗。</p><ul><li>升级后若发现新版本与现有订阅规则不兼容，先停用客户端服务，通过刚才备份的旧版配置文件和安装包回退核查变更说明。</li><li>卸载前按顺序执行四步收尾：关闭系统代理开关、关闭 TUN 与服务模式并卸载其托管服务、取消开机自启、完全退出主程序及后台托盘进程。</li><li>通过 Windows“应用和功能”执行标准卸载后，重启一次电脑并检查“网络与 Internet → 代理”页是否保持关闭状态。</li><li>若不再打算重装该工具，可手动清理用户目录中遗留的日志与缓存配置文件夹，以及之前为该程序单独放行的防火墙规则条目。</li></ul>
+</section></div>
+    <section class="verdict-card article-section" id="win-security">
+  <span class="verdict-badge">安全与隐私提醒</span>
+  <h2>安全提醒与使用边界</h2>
+  <p>桌面端代理工具掌握着整台电脑的网络转发入口，来源核验与凭证隔离是不可省略的基本底线。切勿在任何渠道下载所谓的“免费破解版”“整合去广告版”或自带不明节点的绿色打包软件，也不要将含有账户鉴权信息的订阅地址直接上传至来源不明的公共订阅转换网站或技术交流群。</p>
+<p>所有配置与测试过程仅应用于合法合规的日常检索、开发协作、跨境办公与学习交流场景。如怀疑订阅地址已意外泄露，请第一时间在对应服务商后台执行订阅重置操作，并同步更新本地客户端配置。</p>
+  <div class="verdict-takeaways"><h3>核心核验要点</h3><ul><li>保持 Windows 系统与默认安全防护正常运行，仅为完成官方来源与哈希核验的客户端目录添加必要放行，避免全局关闭防火墙。</li><li>不要在公共办公电脑或他人设备上开启允许局域网连接选项，防止本地端口暴露给同网段陌生终端。</li><li>涉及网银支付、政务办理及重要内网系统登录时，确认其已严格处于规则直连分支，避免触发账号异地安全拦截。</li><li>本教程仅提供通用软件配置与排查方法，不构成对任何第三方机场服务商性能或长期稳定性的担保，最终体验需结合个人宽带实测判断。</li></ul></div>
+</section>
+    <section class="section-block" id="long-articles">
+  <div class="section-header">
+    <div>
+      <h2>相关深度原创长文</h2>
+      <p class="section-subtitle">每篇均为 ≥1500 纯中文字独立原创长文，含目录、案例、分析与独立 FAQ。</p>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="/articles/#long-posts">浏览 30 篇长文</a>
+  </div>
+  <div class="card-grid-2"><a class="info-card" href="/posts/p21-windows-client-install-and-config/">
+  <span class="info-card-tag">P-21 · 客户端教程</span>
+  <h3>Windows电脑客户端从零安装到稳定分流：内核选型、订阅导入与系统代理设置实操</h3>
+  <p>面向Windows 10与Windows 11用户的客户端安装配置教程，涵盖官方安装包校验、mihomo与sing-box和Xray-core内核选择、订阅导入、规则分流、TUN网卡模式、终端环境变量与常见断流排查流程。</p>
+</a>
+<a class="info-card" href="/posts/p14-vless-protocol-architecture-and-use/">
+  <span class="info-card-tag">P-14 · 线路技术</span>
+  <h3>VLESS协议原理和使用场景：为什么轻量化与加密解耦成了主流底座</h3>
+  <p>严谨解析VLESS的无状态轻量定位、加密解耦思想与关键配置字段含义，结合23家建档品牌全量采用现状，对照Xray、sing-box、mihomo及旧版内核兼容差异并梳理高频误配报错排查思路。</p>
+</a></div>
+</section>
+    <section class="section-block" id="related-articles">
+  <div class="section-header">
+    <div>
+      <h2>对应原创文章入口</h2>
+      <p class="section-subtitle">点击直达独立原创研究文章，阅读背景拆解、操作流程、边界提醒与独立 FAQ。</p>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="/articles/">查看全部文章</a>
+  </div>
+  <div class="card-grid-3"><a class="info-card" href="/questions/sq-15-windows-proxy-tun-conflict-fix/">
+  <span class="info-card-tag">SQ-15 · 测速与客户端实务</span>
+  <h3>Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务</h3>
+  <p>掌握系统代理与TUN的边界和残留清理方法，告别Windows端玄学断网。</p>
+</a>
+<a class="info-card" href="/questions/sq-10-vless-client-migration-cost/">
+  <span class="info-card-tag">SQ-10 · 专线与协议工程</span>
+  <h3>VLESS协议普及后如何省心配置？无状态架构与跨端内核兼容清单</h3>
+  <p>全库23家统一支持VLESS，一次弄懂客户端内核选型与迁移避坑点。</p>
+</a>
+<a class="info-card" href="/questions/sq-20-ai-tools-region-risk-and-billing/">
+  <span class="info-card-tag">SQ-20 · AI工具与场景</span>
+  <h3>用ChatGPT、Claude与Cursor总遇风控？出口区域一致性与流量节省策略</h3>
+  <p>固定一致的受支持出口地区比盲目追高价更防风控，同时把控音视频AI流量账单。</p>
+</a></div>
+</section>
+    <section class="faq-section" id="page-faq">
+  <h2>常见问题 FAQ</h2>
+  <div class="faq-list"><details class="faq-acc" open>
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">Windows 电脑开启代理后，局域网里的打印机、NAS 或公司内网 OA 突然打不开怎么办？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">这种情况通常说明私有局域网网段或内网域名被意外送进了代理通道，而远端节点根本无法解析你身边的内网设备地址。处理时按三步排查：第一，确认客户端工作在“规则模式”而非全局模式，并在分流设置中检查是否保留了私有地址段（如常见局域网网段和本机回环地址）直连；第二，打开 Windows 设置里的代理绕过文本框，把公司内网域名后缀、NAS 局域网地址与打印机 IP 明确加入例外列表，保存后重新加载浏览器页面；第三，如果开启了 TUN 虚拟网卡，确认已将内网网段排除在路由接管范围之外，并在命令行检查是否存在未配置排除列表的全局代理环境变量。该方法适合日常混合办公环境，但涉及企业严格管控的安全网关时仍需遵守所在单位的网络管理要求。</p>
+  </div>
+</details>
+<details class="faq-acc">
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">如果我在 Windows 电脑上同时装了两款代理客户端做备份，怎样避免端口和自启动互相冲突？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">保留一款主力客户端外加一款备用工具本身是合理的容错做法，关键在于遵循“不同时运行、不争抢同一端口、不重复注册服务”的隔离原则。实操时可以先给主力工具分配默认混合端口，再手动将备用工具的监听端口改到另一组不重复的高位数字，并把备用工具的“开机自启”“自动接管系统代理”以及“TUN 服务模式”全部设为关闭。每次确实需要切换测试备用客户端前，先在主力软件内依次关闭系统代理和 TUN 开关，并确认托盘已彻底退出，再启动备用软件进行核验。这样既能随时对比两套内核的兼容性，又能防止两个后台进程抢占端口或互相覆盖系统代理注册表项，尤其适合需要在 v2rayN 与 Clash Verge Rev 之间对照排查节点问题的用户。</p>
+  </div>
+</details>
+<details class="faq-acc">
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">怎么快速判断 Windows 连接 Reality 节点失败，是因为系统时间误差还是安全软件拦截？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">这两种原因在报错现象上比较接近，但通过观察日志关键词和做一次对照切换就能迅速区分。首先打开 Windows 的“日期和时间”设置，点击一次立即同步并确认时区设置无误，因为加密握手对时钟偏差极其敏感，若原本显示偏差超过常规容忍区间，校准后再重连往往立刻恢复；如果校准时间后依然失败，再打开客户端的运行日志查看具体报错类型：若提示握手被本地重置、内核文件丢失或服务启动即退出，通常是安全软件误杀或拦截了子进程，可前往安全中心拦截历史里核对刚被隔离的文件名；若提示远端连接超时或目标站点回落异常，则多半属于节点地址变更、宽带阻断或协议参数填写不匹配。排查时务必先核实软件官方来源无误，不要为了排错盲目关闭整机防护。</p>
+  </div>
+</details></div>
+</section>
+    <section class="content-card" id="related-topics">
+  <h2>相关专题内链</h2>
+  <div class="related-links">
+    <a class="btn btn-secondary btn-sm" href="/clients/">客户端教程中心</a><a class="btn btn-secondary btn-sm" href="/clients/macos/">macOS 客户端教程</a><a class="btn btn-secondary btn-sm" href="/clients/linux/">Linux 客户端教程</a><a class="btn btn-secondary btn-sm" href="/tech/vless/">VLESS 协议研究</a><a class="btn btn-secondary btn-sm" href="/tech/reality/">Reality 协议研究</a><a class="btn btn-secondary btn-sm" href="/tech/troubleshooting/">故障排查专题</a><a class="btn btn-secondary btn-sm" href="/ai-tools/">AI 工具导航</a><a class="btn btn-secondary btn-sm" href="/recommend/">23家机场筛选推荐</a>
+  </div>
+</section>
+  </div>
+  <aside class="article-aside" aria-label="文章目录与快捷操作">
+  <div class="article-aside-inner">
+    <nav class="page-toc" aria-label="本页内容目录">
+  <details class="toc-drawer" open>
+    <summary class="page-toc-title">本页内容目录<span class="toc-count">13 节</span></summary>
+    <ul class="page-toc-list"><li><a href="#win-select"><span class="toc-idx">01</span><span>一、客户端选择：分清图形外壳与底层转发内核</span></a></li><li><a href="#win-install"><span class="toc-idx">02</span><span>二、安装步骤：来源核验、路径选择与系统放行</span></a></li><li><a href="#win-import"><span class="toc-idx">03</span><span>三、订阅导入：安全拉取与基础规则配置</span></a></li><li><a href="#win-nodes"><span class="toc-idx">04</span><span>四、节点选择：兼顾连接稳定、倍率账本与场景匹配</span></a></li><li><a href="#win-key-settings"><span class="toc-idx">05</span><span>五、关键设置解释：系统代理、TUN 模式与本地端口</span></a></li><li><a href="#win-test"><span class="toc-idx">06</span><span>六、连接测试：由内向外的四步连通核验</span></a></li><li><a href="#win-troubleshoot"><span class="toc-idx">07</span><span>七、常见故障排查：从无网恢复到冲突隔离</span></a></li><li><a href="#win-update-uninstall"><span class="toc-idx">08</span><span>八、更新与卸载：安全升级与不留残留的清理流程</span></a></li><li><a href="#win-security"><span class="toc-idx">09</span><span>安全提醒与使用边界</span></a></li><li><a href="#long-articles"><span class="toc-idx">10</span><span>相关深度原创长文</span></a></li><li><a href="#related-articles"><span class="toc-idx">11</span><span>对应原创问题入口</span></a></li><li><a href="#page-faq"><span class="toc-idx">12</span><span>独立 FAQ</span></a></li><li><a href="#related-topics"><span class="toc-idx">13</span><span>相关教程内链</span></a></li></ul>
+  </details>
+</nav>
+    
+  </div>
+</aside>
+</div>
+</div>
+      </main>
+
+      <footer class="site-footer" role="contentinfo">
+        <div class="footer-inner">
+          <div class="footer-brand-row">
+            <div>
+              <img src="../../assets/logo.svg" alt="机场省钱网" width="190" height="39" loading="lazy" decoding="async">
+              <p class="footer-intro">机场省钱网是一站式跨境网络选型与成本核算资料库，围绕 2027 机场推荐、梯子推荐、便宜梯子与高性价比方案对比、23 家品牌统一档案、专线协议技术、AI 工具导航与六端客户端教程持续更新，帮助用户避开营销话术、控制订阅成本。</p>
+            </div>
+            <div class="footer-disclosure">
+              推广与数据披露：本站部分品牌入口包含商业合作推广链接，用户通过站内跳转完成订阅可能会为本站带来佣金支持，但不会增加您的标价成本。所有价格均为提交资料中的参考起步价（非实时报价），所有线路与协议标注尚未经独立实验室连续实测，请以各品牌官网实时页面为准。
+            </div>
+          </div>
+
+          <nav class="footer-grid" aria-label="页脚站内导航">
+            <section class="footer-col"><h3>机场推荐与品牌档案</h3><ul><li><a href="/recommend/">2027机场推荐</a></li><li><a href="/rankings/">机场排行榜</a></li><li><a href="/brands/">23家机场品牌档案</a></li><li><a href="/reviews/">机场深度测评</a></li><li><a href="/pricing/">机场价格与套餐</a></li><li><a href="/budget/">便宜机场推荐</a></li><li><a href="/coupons/">优惠码与成本核算</a></li></ul></section>
+<section class="footer-col"><h3>技术研究</h3><ul><li><a href="/tech/iepl/">IEPL技术</a></li><li><a href="/tech/iplc/">IPLC技术</a></li><li><a href="/tech/vless/">VLESS协议</a></li><li><a href="/tech/reality/">Reality协议</a></li><li><a href="/tech/speed-stability/">跨境测速</a></li><li><a href="/tech/">网络稳定性研究</a></li><li><a href="/tech/troubleshooting/">网络故障诊断</a></li></ul></section>
+<section class="footer-col"><h3>AI与客户端教程</h3><ul><li><a href="/ai-tools/">AI工具导航</a></li><li><a href="/ai-tutorials/">AI深度教程</a></li><li><a href="/clients/windows/">Windows教程</a></li><li><a href="/clients/macos/">macOS教程</a></li><li><a href="/clients/linux/">Linux教程</a></li><li><a href="/clients/android/">Android教程</a></li><li><a href="/clients/ios/">iOS教程</a></li><li><a href="/clients/ipados/">iPadOS教程</a></li></ul></section>
+<section class="footer-col"><h3>关于与治理</h3><ul><li><a href="/articles/">最新原创文章</a></li><li><a href="/specials/free-airport/">免费/一元/一分专题</a></li><li><a href="/about/">关于本站</a></li><li><a href="/about/#data-rules">评测标准</a></li><li><a href="/about/#disclosure">商业合作声明</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/disclaimer/">免责声明</a></li><li><a href="/about/#contact">联系方式</a></li></ul></section>
+          </nav>
+
+          <div class="footer-bottom">
+            <span>© <span data-current-year>2026</span> 机场省钱网 · 保留所有权利</span>
+            <span>联系邮箱：contact@jichangshengqian.top · 全站 168 个可索引页面 · 客观披露与理性比价</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

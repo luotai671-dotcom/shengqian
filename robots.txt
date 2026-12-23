@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /go/
+Disallow: /server/
+Sitemap: https://jichangshengqian.top/sitemap.xml

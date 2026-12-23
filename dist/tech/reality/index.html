@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reality协议研究：目标站握手回落原理、参数校验与兼容排障 - 机场省钱网</title>
+  <meta name="description" content="客观解释Reality协议如何在免自有域名证书前提下复用真实TLS握手特征，列出SNI、pbk、sid、fp五项常见故障核查清单。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F213E">
+  <link rel="canonical" href="https://jichangshengqian.top/tech/reality/">
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="机场省钱网">
+  <meta property="og:title" content="Reality协议研究：目标站握手回落原理、参数校验与兼容排障 - 机场省钱网">
+  <meta property="og:description" content="客观解释Reality协议如何在免自有域名证书前提下复用真实TLS握手特征，列出SNI、pbk、sid、fp五项常见故障核查清单。">
+  <meta property="og:url" content="https://jichangshengqian.top/tech/reality/">
+  <meta property="og:image" content="https://jichangshengqian.top/assets/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Reality协议研究：目标站握手回落原理、参数校验与兼容排障 - 机场省钱网">
+  <meta name="twitter:description" content="客观解释Reality协议如何在免自有域名证书前提下复用真实TLS握手特征，列出SNI、pbk、sid、fp五项常见故障核查清单。">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"机场省钱网","url":"https://jichangshengqian.top","logo":"https://jichangshengqian.top/assets/logo.svg","email":"contact@jichangshengqian.top"},{"@type":"WebSite","name":"机场省钱网","url":"https://jichangshengqian.top","description":"机场省钱网围绕机场推荐、2027机场推荐、机场排行榜、机场测评、便宜机场推荐、好用机场推荐、梯子推荐、2027梯子推荐、机场价格对比与机场线路推荐十大主题，提供 23 家统一档案、20 篇核心研究问题、低预算风险专题、IEPL/IPLC 与 VLESS/Reality 技术指南、AI 工具导航及六端客户端教程。"},{"@type":"WebPage","name":"Reality协议研究：目标站握手回落原理、参数校验与兼容排障 - 机场省钱网","url":"https://jichangshengqian.top/tech/reality/","description":"客观解释Reality协议如何在免自有域名证书前提下复用真实TLS握手特征，列出SNI、pbk、sid、fp五项常见故障核查清单。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Reality 相比传统自建域名证书 TLS，到底省掉了什么、又解决了哪些痛点？","acceptedAnswer":{"@type":"Answer","text":"传统 TLS 部署通常需要运营方自己购买域名、配置解析并申请维护证书，如果配置不当，在主动探测下容易暴露明显的站点特征或增加域名被封禁的运维负担。Reality 则通过更巧妙的握手回落机制，借用合规目标站的 TLS 握手特征与指纹模拟，在无需运营方维护自有证书的前提下完成加密验证，降低了特征被简单识别的概率，也减少了普通节点频繁更换域名带来的断联折腾。普通用户在实际使用中，不需要自己配置 SNI 或公钥参数，只需保证订阅来自正规服务商并使用支持 Reality 字段的新版客户端内核。局限在于它同样无法替代优质跨境路由，且目标站点特征配置如果维护失当反而会导致连接失败。"}},{"@type":"Question","name":"如何判断自己买的机场订阅是不是真的启用了 Reality，没有启用就不能用了吗？","acceptedAnswer":{"@type":"Answer","text":"检查方式很简单：在客户端里选中某个节点并打开编辑或详情视图（查看即可，不要随意修改保存），检查传输安全字段（如 TLS 或 Security）是否标注为 Reality，以及是否包含对应的指纹（fp）、服务器名称（sni）和公钥（pbk）等常见配置参数项。如果看不到这些字样，说明该节点可能仍采用传统 TLS 或其他传输层方案。没有启用 Reality 并不代表节点不能用或一定不稳定——对于已经部署在 IEPL 或 IPLC 内网专线通道上的服务，外层传输面对的公网特征干扰与直连公网节点本就不同。因此选购时不必强行要求所有节点都写明 Reality，真正要看的是客户端能否正常握手、规则分流是否顺畅以及晚高峰日常使用是否稳健。"}},{"@type":"Question","name":"客户端升级后原本正常的 Reality 节点突然全红，应该优先排查哪些参数？","acceptedAnswer":{"@type":"Answer","text":"客户端大版本更新后出现批量不可用，通常源自内核字段兼容变更、分流规则语法调整或系统代理残留。建议按四步定位：第一，先更新一次官方订阅，确认服务商是否同步调整了 Reality 的目标站或端口参数；第二，查看客户端内核日志，如果出现“unknown field”或握手认证错误，检查新版客户端默认指纹选项（uTLS fingerprint）是否发生兼容变动；第三，对比系统时间是否精准同步，任何较大时间偏差都会让握手校验失败；第四，若确认是新版客户端的已知 Bug，可先临时回退至上一官方稳定版（切勿使用第三方不明修改包）。日常建议在修改客户端大版本前先备份原有配置文件，遇到异常能迅速恢复办公网络。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"研究首页","item":"https://jichangshengqian.top/"},{"@type":"ListItem","position":2,"name":"Reality协议研究：目标站握手回落原理、参数校验与兼容排障","item":"https://jichangshengqian.top/tech/reality/"}]}]}</script>
+</head>
+<body data-root-prefix="../../">
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="mobile-topbar">
+    <a class="mobile-brand" href="/">
+      <img src="../../favicon.svg" alt="机场省钱网图标" width="30" height="30" decoding="async">
+      <span>机场省钱网</span>
+    </a>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-controls="site-sidebar" aria-expanded="false">菜单导航</button>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="site-sidebar" class="sidebar" aria-label="全站主导航">
+      <div class="sidebar-header">
+        <a class="sidebar-logo" href="/">
+          <img src="../../assets/logo.svg" alt="机场省钱网" width="196" height="40" decoding="async">
+        </a>
+        <button type="button" id="sidebar-close" class="sidebar-close" aria-label="关闭导航">关闭</button>
+      </div>
+      <div class="sidebar-meta">23 家档案与测评 · 52 篇长文 · AI 与六端教程</div>
+      <nav class="sidebar-nav">
+        <div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>研究与档案</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/">研究首页</a></li><li><a class="nav-link" href="/recommend/">机场推荐</a></li><li><a class="nav-link" href="/rankings/">2027机场排行榜</a></li><li><a class="nav-link" href="/reviews/">机场深度测评</a></li><li><a class="nav-link" href="/articles/">最新文章</a></li><li><a class="nav-link" href="/brands/">23家机场品牌档案</a></li><li><a class="nav-link" href="/pricing/">机场价格与套餐</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>专项筛选专题</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/specials/free-airport/">免费机场</a></li><li><a class="nav-link" href="/specials/one-yuan/">一元机场</a></li><li><a class="nav-link" href="/specials/one-cent/">一分机场</a></li><li><a class="nav-link" href="/budget/">便宜机场</a></li><li><a class="nav-link" href="/specials/best-value/">高性价比机场</a></li><li><a class="nav-link" href="/specials/reliable-picks/">好用机场推荐</a></li><li><a class="nav-link" href="/specials/2027-proxy-picks/">2027梯子推荐</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>专线与协议工程</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/tech/">专线技术研究</a></li><li><a class="nav-link" href="/tech/iepl/">IEPL技术</a></li><li><a class="nav-link" href="/tech/iplc/">IPLC技术</a></li><li><a class="nav-link" href="/tech/vless/">VLESS协议研究</a></li><li><a class="nav-link active" href="/tech/reality/" aria-current="page">Reality协议研究</a></li><li><a class="nav-link" href="/tech/speed-stability/">跨境测速与稳态基准</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span>AI与客户端工具</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/ai-tools/">AI工具导航</a></li><li><a class="nav-link" href="/ai-tutorials/">AI工具深度教程</a></li><li><a class="nav-link" href="/clients/">客户端教程中心</a></li><li><a class="nav-link" href="/clients/windows/">Windows教程</a></li><li><a class="nav-link" href="/clients/macos/">macOS教程</a></li><li><a class="nav-link" href="/clients/linux/">Linux教程</a></li><li><a class="nav-link" href="/clients/android/">Android教程</a></li><li><a class="nav-link" href="/clients/ios/">iOS教程</a></li><li><a class="nav-link" href="/clients/ipados/">iPadOS教程</a></li></ul>
+    </div>
+<div class="nav-group" data-open="true">
+      <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <span class="nav-group-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>优惠核算与透明准则</span></span>
+        <span class="nav-group-chevron" aria-hidden="true">▼</span>
+      </button>
+      <ul class="nav-group-list"><li><a class="nav-link" href="/coupons/">优惠码与成本核算</a></li><li><a class="nav-link" href="/about/">评测标准与推广披露</a></li><li><a class="nav-link" href="/faq/">常见问题与免责说明</a></li></ul>
+    </div>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        <div class="article-shell">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="/">研究首页</a><span aria-hidden="true">/</span><span aria-current="page">Reality协议研究：目标站握手回落原理、参数校验与兼容排障</span></nav>
+<header class="page-header">
+  <span class="page-eyebrow">协议工程 · Reality 专栏</span>
+  <h1>Reality协议研究：目标站握手回落原理、参数校验与兼容排障</h1>
+  <p class="page-lead">Reality 是围绕 TLS 握手机制发展出的现代传输安全方案。理解它的回落逻辑和客户端关键参数，能让你在遇到节点握手报错时迅速自行排查。</p>
+</header>
+<section class="geo-answer-box" aria-label="核心结论速览">
+  <div class="geo-answer-label">技术专题速览 · 直接答案</div>
+  <p class="geo-answer-summary">客观解释Reality协议如何在免自有域名证书前提下复用真实TLS握手特征，列出SNI、pbk、sid、fp五项常见故障核查清单。</p>
+  
+</section>
+<div class="article-grid">
+  <div class="article-main">
+    <section class="tech-diagram-box" id="tech-diagram-reality" aria-label="Reality 目标站握手借用与异常回落机制">
+  <div class="tech-diagram-head">
+    <span class="tech-diagram-badge">握手示意 · Reality</span>
+    <h2>Reality 目标站握手借用与异常回落机制</h2>
+    <p class="tech-diagram-sub">展示正常授权客户端与非授权探测请求在服务端的分流处理逻辑</p>
+  </div>
+  <div class="diagram-flow"><div class="diagram-node">
+  <div class="diagram-node-top">
+    <span class="diagram-tag">握手层</span>
+    <span class="diagram-num">01</span>
+  </div>
+  <div class="diagram-name">ClientHello 伪装</div>
+  <p class="diagram-desc">携带借用 SNI、浏览器指纹（fp）、公钥（pbk）与 ShortID（sid）</p>
+</div><div class="diagram-arrow" aria-hidden="true">→</div><div class="diagram-node">
+  <div class="diagram-node-top">
+    <span class="diagram-tag">校验层</span>
+    <span class="diagram-num">02</span>
+  </div>
+  <div class="diagram-name">服务端身份核验</div>
+  <p class="diagram-desc">校验客户端生成的加密凭据是否与服务端私钥及 sid 白名单匹配</p>
+</div><div class="diagram-arrow" aria-hidden="true">→</div><div class="diagram-node">
+  <div class="diagram-node-top">
+    <span class="diagram-tag">正常路径</span>
+    <span class="diagram-num">03</span>
+  </div>
+  <div class="diagram-name">代理通道建立</div>
+  <p class="diagram-desc">校验通过后无缝进入加密转发，无需服务商自备域名证书</p>
+</div><div class="diagram-arrow" aria-hidden="true">→</div><div class="diagram-node">
+  <div class="diagram-node-top">
+    <span class="diagram-tag">探测路径</span>
+    <span class="diagram-num">04</span>
+  </div>
+  <div class="diagram-name">回落目标站点</div>
+  <p class="diagram-desc">校验失败或遭遇主动探测时，透传至指定目标站返回真实 TLS 响应</p>
+</div></div>
+  <div class="pitfall-box">
+    <h3>部署与客户端排障五项要点</h3>
+    <ul><li>出现“能拉取订阅但无法握手”时，请依次核查：客户端内核版本、SNI、publicKey（pbk）、shortId（sid）及 fingerprint（fp）是否完整一致。</li><li>Reality 解决的是免自有证书与抗主动探测问题，若本地宽带到入口机房本身高丢包，单靠切换协议参数无法改善。</li></ul>
+  </div>
+</section>
+    <div class="article-paper"><section class="article-chapter" id="reality-mechanism"><h2>一、Reality为何无需自有域名与SSL证书</h2><p>传统 TLS 需要运维者购买域名、申请并定期续期 SSL 证书，一旦证书过期或配置疏漏就会造成大面积中断。Reality 的核心思路是在握手验证环节借用合规公开目标站的真实 TLS 特征：合法授权的客户端凭借约定的公钥和短标识完成验证并建立加密通道；而非授权的普通访问或主动探测则会被无感回落转发给借用的目标站点，从而显著降低维护负担与特征暴露风险。</p></section>
+<section class="article-chapter" id="reality-params"><h2>二、排障时必查的五项核心字段说明</h2><ul><li>serverName（SNI）：服务端借用校验的目标站点域名，保持订阅原值即可，切勿随意改动。</li><li>publicKey（pbk）：用于客户端校验服务端身份的公钥字符串，少一个字符就会握手失败。</li><li>shortId（sid）：可选或必配的短十六进制识别码，需与订阅下发值严格一致。</li><li>fingerprint（fp）：客户端模拟的 TLS 指纹标识（如常见浏览器指纹），需受当前内核支持。</li><li>flow 流控字段：若订阅附带特定流控（如 vision 相关模式），切忌经由不支持该字段的旧工具转换丢失。</li></ul></section></div>
+    <section class="section-block" id="long-articles">
+  <div class="section-header">
+    <div>
+      <h2>相关深度原创长文</h2>
+      <p class="section-subtitle">每篇均为 ≥1500 纯中文字独立原创长文，含目录、案例、分析与独立 FAQ。</p>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="/articles/#long-posts">浏览 30 篇长文</a>
+  </div>
+  <div class="card-grid-2"><a class="info-card" href="/posts/p15-reality-protocol-principle-and-scope/">
+  <span class="info-card-tag">P-15 · 线路技术</span>
+  <h3>Reality协议的基本原理和适用范围：无域名抗探测机制到底能做什么、不能做什么</h3>
+  <p>讲清Reality协议的无域名TLS定位，拆解握手借用与主动探测回落流程，理清VLESS、Reality与Vision三层协同关系，核对四大核心参数并说明其带宽与兼容性边界。</p>
+</a></div>
+</section>
+    <section class="section-block" id="related-articles">
+  <div class="section-header">
+    <div>
+      <h2>对应原创文章入口</h2>
+      <p class="section-subtitle">点击直达独立原创研究文章，阅读背景拆解、操作流程、边界提醒与独立 FAQ。</p>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="/articles/">查看全部文章</a>
+  </div>
+  <div class="card-grid-3"><a class="info-card" href="/questions/sq-11-reality-sni-handshake-troubleshooting/">
+  <span class="info-card-tag">SQ-11 · 专线与协议工程</span>
+  <h3>Reality握手失败怎么排查？免证书回落机制与参数校验操作指南</h3>
+  <p>搞懂Reality为什么要借用目标站握手，按五项参数快速定位连接超时根因。</p>
+</a>
+<a class="info-card" href="/questions/sq-10-vless-client-migration-cost/">
+  <span class="info-card-tag">SQ-10 · 专线与协议工程</span>
+  <h3>VLESS协议普及后如何省心配置？无状态架构与跨端内核兼容清单</h3>
+  <p>全库23家统一支持VLESS，一次弄懂客户端内核选型与迁移避坑点。</p>
+</a>
+<a class="info-card" href="/questions/sq-15-windows-proxy-tun-conflict-fix/">
+  <span class="info-card-tag">SQ-15 · 测速与客户端实务</span>
+  <h3>Windows代理怎么配不冲突？系统代理残留清理与TUN接管切换实务</h3>
+  <p>掌握系统代理与TUN的边界和残留清理方法，告别Windows端玄学断网。</p>
+</a></div>
+</section>
+    <section class="faq-section" id="page-faq">
+  <h2>常见问题 FAQ</h2>
+  <div class="faq-list"><details class="faq-acc" open>
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">Reality 相比传统自建域名证书 TLS，到底省掉了什么、又解决了哪些痛点？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">传统 TLS 部署通常需要运营方自己购买域名、配置解析并申请维护证书，如果配置不当，在主动探测下容易暴露明显的站点特征或增加域名被封禁的运维负担。Reality 则通过更巧妙的握手回落机制，借用合规目标站的 TLS 握手特征与指纹模拟，在无需运营方维护自有证书的前提下完成加密验证，降低了特征被简单识别的概率，也减少了普通节点频繁更换域名带来的断联折腾。普通用户在实际使用中，不需要自己配置 SNI 或公钥参数，只需保证订阅来自正规服务商并使用支持 Reality 字段的新版客户端内核。局限在于它同样无法替代优质跨境路由，且目标站点特征配置如果维护失当反而会导致连接失败。</p>
+  </div>
+</details>
+<details class="faq-acc">
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">如何判断自己买的机场订阅是不是真的启用了 Reality，没有启用就不能用了吗？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">检查方式很简单：在客户端里选中某个节点并打开编辑或详情视图（查看即可，不要随意修改保存），检查传输安全字段（如 TLS 或 Security）是否标注为 Reality，以及是否包含对应的指纹（fp）、服务器名称（sni）和公钥（pbk）等常见配置参数项。如果看不到这些字样，说明该节点可能仍采用传统 TLS 或其他传输层方案。没有启用 Reality 并不代表节点不能用或一定不稳定——对于已经部署在 IEPL 或 IPLC 内网专线通道上的服务，外层传输面对的公网特征干扰与直连公网节点本就不同。因此选购时不必强行要求所有节点都写明 Reality，真正要看的是客户端能否正常握手、规则分流是否顺畅以及晚高峰日常使用是否稳健。</p>
+  </div>
+</details>
+<details class="faq-acc">
+  <summary class="faq-acc-summary">
+    <h3 class="faq-q">客户端升级后原本正常的 Reality 节点突然全红，应该优先排查哪些参数？</h3>
+    <span class="faq-acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-acc-body">
+    <p class="faq-a">客户端大版本更新后出现批量不可用，通常源自内核字段兼容变更、分流规则语法调整或系统代理残留。建议按四步定位：第一，先更新一次官方订阅，确认服务商是否同步调整了 Reality 的目标站或端口参数；第二，查看客户端内核日志，如果出现“unknown field”或握手认证错误，检查新版客户端默认指纹选项（uTLS fingerprint）是否发生兼容变动；第三，对比系统时间是否精准同步，任何较大时间偏差都会让握手校验失败；第四，若确认是新版客户端的已知 Bug，可先临时回退至上一官方稳定版（切勿使用第三方不明修改包）。日常建议在修改客户端大版本前先备份原有配置文件，遇到异常能迅速恢复办公网络。</p>
+  </div>
+</details></div>
+</section>
+    <section class="content-card" id="related-topics">
+  <h2>相关专题内链</h2>
+  <div class="related-links">
+    <a class="btn btn-secondary btn-sm" href="/tech/vless/">查看VLESS协议研究</a><a class="btn btn-secondary btn-sm" href="/tech/speed-stability/">跨境测速与稳态基准</a><a class="btn btn-secondary btn-sm" href="/tech/troubleshooting/">网络基础与故障排障</a>
+  </div>
+</section>
+  </div>
+  <aside class="article-aside" aria-label="文章目录与快捷操作">
+  <div class="article-aside-inner">
+    <nav class="page-toc" aria-label="本页内容目录">
+  <details class="toc-drawer" open>
+    <summary class="page-toc-title">本页内容目录<span class="toc-count">6 节</span></summary>
+    <ul class="page-toc-list"><li><a href="#reality-mechanism"><span class="toc-idx">01</span><span>一、Reality为何无需自有域名与SSL证书</span></a></li><li><a href="#reality-params"><span class="toc-idx">02</span><span>二、排障时必查的五项核心字段说明</span></a></li><li><a href="#long-articles"><span class="toc-idx">03</span><span>相关深度原创长文</span></a></li><li><a href="#related-articles"><span class="toc-idx">04</span><span>对应原创问题入口</span></a></li><li><a href="#page-faq"><span class="toc-idx">05</span><span>常见问题 FAQ</span></a></li><li><a href="#related-topics"><span class="toc-idx">06</span><span>相关专题内链</span></a></li></ul>
+  </details>
+</nav>
+    
+  </div>
+</aside>
+</div>
+</div>
+      </main>
+
+      <footer class="site-footer" role="contentinfo">
+        <div class="footer-inner">
+          <div class="footer-brand-row">
+            <div>
+              <img src="../../assets/logo.svg" alt="机场省钱网" width="190" height="39" loading="lazy" decoding="async">
+              <p class="footer-intro">机场省钱网是一站式跨境网络选型与成本核算资料库，围绕 2027 机场推荐、梯子推荐、便宜梯子与高性价比方案对比、23 家品牌统一档案、专线协议技术、AI 工具导航与六端客户端教程持续更新，帮助用户避开营销话术、控制订阅成本。</p>
+            </div>
+            <div class="footer-disclosure">
+              推广与数据披露：本站部分品牌入口包含商业合作推广链接，用户通过站内跳转完成订阅可能会为本站带来佣金支持，但不会增加您的标价成本。所有价格均为提交资料中的参考起步价（非实时报价），所有线路与协议标注尚未经独立实验室连续实测，请以各品牌官网实时页面为准。
+            </div>
+          </div>
+
+          <nav class="footer-grid" aria-label="页脚站内导航">
+            <section class="footer-col"><h3>机场推荐与品牌档案</h3><ul><li><a href="/recommend/">2027机场推荐</a></li><li><a href="/rankings/">机场排行榜</a></li><li><a href="/brands/">23家机场品牌档案</a></li><li><a href="/reviews/">机场深度测评</a></li><li><a href="/pricing/">机场价格与套餐</a></li><li><a href="/budget/">便宜机场推荐</a></li><li><a href="/coupons/">优惠码与成本核算</a></li></ul></section>
+<section class="footer-col"><h3>技术研究</h3><ul><li><a href="/tech/iepl/">IEPL技术</a></li><li><a href="/tech/iplc/">IPLC技术</a></li><li><a href="/tech/vless/">VLESS协议</a></li><li><a href="/tech/reality/">Reality协议</a></li><li><a href="/tech/speed-stability/">跨境测速</a></li><li><a href="/tech/">网络稳定性研究</a></li><li><a href="/tech/troubleshooting/">网络故障诊断</a></li></ul></section>
+<section class="footer-col"><h3>AI与客户端教程</h3><ul><li><a href="/ai-tools/">AI工具导航</a></li><li><a href="/ai-tutorials/">AI深度教程</a></li><li><a href="/clients/windows/">Windows教程</a></li><li><a href="/clients/macos/">macOS教程</a></li><li><a href="/clients/linux/">Linux教程</a></li><li><a href="/clients/android/">Android教程</a></li><li><a href="/clients/ios/">iOS教程</a></li><li><a href="/clients/ipados/">iPadOS教程</a></li></ul></section>
+<section class="footer-col"><h3>关于与治理</h3><ul><li><a href="/articles/">最新原创文章</a></li><li><a href="/specials/free-airport/">免费/一元/一分专题</a></li><li><a href="/about/">关于本站</a></li><li><a href="/about/#data-rules">评测标准</a></li><li><a href="/about/#disclosure">商业合作声明</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/disclaimer/">免责声明</a></li><li><a href="/about/#contact">联系方式</a></li></ul></section>
+          </nav>
+
+          <div class="footer-bottom">
+            <span>© <span data-current-year>2026</span> 机场省钱网 · 保留所有权利</span>
+            <span>联系邮箱：contact@jichangshengqian.top · 全站 168 个可索引页面 · 客观披露与理性比价</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

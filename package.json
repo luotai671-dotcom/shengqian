@@ -1,0 +1,21 @@
+{
+  "name": "jichang-shengqian-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "机场省钱网 - 静态站点生成器、23家机场深度测评、30篇原创长文、11大AI工具与22篇AI教程、6端深度客户端教程及服务端302直达路由",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview-server.mjs",
+    "verify:stage1": "node scripts/verify-stage1.mjs",
+    "verify:stage2": "node scripts/verify-stage2.mjs",
+    "verify:stage3": "node scripts/verify-stage3.mjs",
+    "verify:stage4": "node scripts/verify-stage4.mjs",
+    "verify:stage5": "node scripts/verify-stage5.mjs",
+    "verify:dual": "node scripts/verify-dual-pages.mjs",
+    "verify": "node scripts/verify-stage1.mjs && node scripts/verify-stage2.mjs && node scripts/verify-stage3.mjs && node scripts/verify-stage4.mjs && node scripts/verify-stage5.mjs && node scripts/verify-dual-pages.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

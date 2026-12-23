@@ -1,0 +1,577 @@
+[
+  {
+    "id": "shandianshu",
+    "name": "闪电鼠",
+    "rank": 1,
+    "featured": true,
+    "officialUrl": "https://chenpin.shandianshuaff.com/#/?code=m28TvPVX",
+    "couponCode": "sd88",
+    "startingPrice": "8元/月",
+    "startingPriceNum": 8,
+    "routeType": "IEPL+内网专线",
+    "protocol": "VLESS",
+    "description": "闪电鼠属于低门槛起步档案，提交资料显示其参考起步价为 8元/月，标注线路为 IEPL+内网专线，协议支持 VLESS，并附带优惠码 sd88。适合预算敏感且希望先以月付方式核验实际体验的用户。",
+    "suitableScenarios": ["入门月付试错", "日常轻中度浏览", "预算控制在 10 元内"],
+    "advantages": [
+      "参考起步价 8元/月，处于本库最低门槛档位，试错成本较低",
+      "建档标注线路为 IEPL+内网专线，并支持 VLESS 主流轻量化协议",
+      "提供优惠码 sd88（适用范围与折扣比例需在结算页核验）"
+    ],
+    "limitations": [
+      "参考起步价对应的流量包配额、倍率规则与设备并发上限待核验",
+      "实际晚高峰速率、丢包率与目标区域解锁能力尚未经独立实验室连续实测",
+      "优惠码 sd88 是否区分首单与循环续费、以及退款细则需以官网实时条款为准"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "dalaoyun",
+    "name": "大佬云",
+    "rank": 2,
+    "featured": false,
+    "officialUrl": "https://chenpin01.dalaoyunaff.com/#/?code=GQ6CL6Km",
+    "couponCode": "dly88",
+    "startingPrice": "8元/月",
+    "startingPriceNum": 8,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "大佬云参考起步价为 8元/月，建档标注线路为 IEPL，协议支持 VLESS，并提供优惠码 dly88。在 10 元内预算档中具备清晰的低门槛特征，建议先通过月付核对本地宽带适配情况。",
+    "suitableScenarios": ["低成本月付体验", "主流客户端快速接入", "日常备用线路"],
+    "advantages": [
+      "参考起步价 8元/月，入门财务压力较小",
+      "标注采用 IEPL 线路架构与 VLESS 协议，主流客户端兼容度通常较好",
+      "提供优惠码 dly88（实际减免条件以结算页显示为准）"
+    ],
+    "limitations": [
+      "尚未获取独立连续测速数据，具体晚高峰表现与稳定性待实测",
+      "起步档位流量倍率、节点地区分布与在线设备数需在官网套餐页确认",
+      "购买前需核查退款规则及优惠码是否仅限新购订单"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "shenxingjiasu",
+    "name": "神行加速",
+    "rank": 3,
+    "featured": false,
+    "officialUrl": "https://chenpingan01.shenxingaff.com/#/?code=RZ48f9wP",
+    "couponCode": "sx0077",
+    "startingPrice": "8元/月",
+    "startingPriceNum": 8,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "神行加速建档参考起步价 8元/月，标注线路类型为 IEPL，支持 VLESS 协议，并附带优惠码 sx0077。适合关注基础月付预算并计划自行对照路由与日常延迟的用户。",
+    "suitableScenarios": ["学生与轻度用户", "月付周期比价", "备用订阅备选"],
+    "advantages": [
+      "参考起步价 8元/月，属于 8 元平价起步区间",
+      "标注支持 IEPL 线路与 VLESS 协议，易于搭配 Clash Meta / sing-box 等客户端",
+      "提供优惠码 sx0077 供下单时核对使用"
+    ],
+    "limitations": [
+      "实际带宽峰值、单线程下载表现与丢包曲线未经独立实测",
+      "低价入门套餐的节点倍率与月度重置日期需购前自行核对",
+      "具体售后服务响应机制与售后渠道以官网最新公告为准"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "huanqiuti",
+    "name": "环球梯",
+    "rank": 4,
+    "featured": false,
+    "officialUrl": "https://chenpingan01.huanqiutiaff.com/#/?code=FGCcYdFo",
+    "couponCode": "hq66",
+    "startingPrice": "8元/月",
+    "startingPriceNum": 8,
+    "routeType": "内网专线+IEPL",
+    "protocol": "VLESS",
+    "description": "环球梯参考起步价 8元/月，提交资料标注线路为 内网专线+IEPL，协议为 VLESS，优惠码 hq66。适合在低预算前提下关注多段专线架构标注的用户。",
+    "suitableScenarios": ["低价月付尝鲜", "基础办公资料检索", "多线备选对比"],
+    "advantages": [
+      "参考起步价 8元/月，属于本库最低价格带",
+      "标注线路为 内网专线+IEPL，并支持 VLESS 协议",
+      "建档含优惠码 hq66，方便核对首购或活动折扣"
+    ],
+    "limitations": [
+      "内网专线入口位置、实际落地机房与晚高峰抗波动表现待独立验证",
+      "套餐总流量、高倍率节点占比及同时在线设备限制需以实时页面为准",
+      "不建议在未月付验证前直接选购长期年付方案"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "liulianyun",
+    "name": "榴莲云",
+    "rank": 5,
+    "featured": false,
+    "officialUrl": "https://chenpingan.liulianyunaff.com/#/?code=7pdjs9zt",
+    "couponCode": "ll88",
+    "startingPrice": "8元/月",
+    "startingPriceNum": 8,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "榴莲云建档参考起步价 8元/月，标注线路为 IEPL，协议支持 VLESS，并提供优惠码 ll88。适合预算控制在 8–10 元区间、注重协议通用性的日常用户。",
+    "suitableScenarios": ["10 元内日常选型", "多平台通用订阅", "月付短期验证"],
+    "advantages": [
+      "参考起步价 8元/月，购入账面门槛低",
+      "标注 IEPL 线路与 VLESS 协议，便于统一客户端规则配置",
+      "附带优惠码 ll88（折扣力度及有效期需自行核验）"
+    ],
+    "limitations": [
+      "尚未建立长期跨网（电信/联通/移动）稳定性实测记录",
+      "流媒体与 AI 平台实际风控表现存在动态变化，需购买后实测确认",
+      "套餐说明与退款条款尚未经第三方长期存档核验"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "yunjiexian",
+    "name": "云界线",
+    "rank": 6,
+    "featured": false,
+    "officialUrl": "https://chenpinga.yunjiexianaff.com/#/?code=rTCMGvQT",
+    "couponCode": "yjx888",
+    "startingPrice": "8元/月",
+    "startingPriceNum": 8,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "云界线参考起步价 8元/月，建档标注采用 IEPL 线路与 VLESS 协议，附带优惠码 yjx888。在 8 元入门组中结构清晰，适合作为平价方案对比样本。",
+    "suitableScenarios": ["预算敏感型选型", "轻度图文浏览", "新用户首月比对"],
+    "advantages": [
+      "参考起步价 8元/月，与本库最低价档持平",
+      "建档标注线路为 IEPL，协议为 VLESS",
+      "提供优惠码 yjx888，便于结算时核查可用优惠"
+    ],
+    "limitations": [
+      "未披露实时可用节点数量、单节点上限速率与实际倍率分布",
+      "缺乏独立 24 小时延迟与丢包采样数据，不作稳定性保证",
+      "优惠码 yjx888 有效期与续费适用性以官网实时结算页为准"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "jilianyun",
+    "name": "极连云",
+    "rank": 7,
+    "featured": false,
+    "officialUrl": "https://haozevpn.jlyvipaff.com/#/?code=6h2TMD5b",
+    "couponCode": "jly888",
+    "startingPrice": "18元/月",
+    "startingPriceNum": 18,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "极连云建档参考起步价 18元/月，标注线路为 IEPL，支持 VLESS 协议，附带优惠码 jly888。定价位于 15–20 元中端起步区间，适合愿意适度提高月预算做横向比选的用户。",
+    "suitableScenarios": ["中端预算横向对比", "多设备日常协同", "关注 IEPL 标注"],
+    "advantages": [
+      "参考起步价 18元/月，处于中端价位带，定价层次清晰",
+      "建档标注为 IEPL 线路架构与 VLESS 协议",
+      "提供优惠码 jly888 供下单前核对"
+    ],
+    "limitations": [
+      "相比 8 元入门档起步价更高，需结合实际流量配额折算单 GB 成本",
+      "实际晚高峰体验、跨运营商调度与客户端订阅兼容性待实测",
+      "未在建档资料中附带公开 SLA 或退款细则说明"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "rank": 8,
+    "featured": false,
+    "officialUrl": "https://gnt001.gntvipaff.cc/#/?code=rN3ybxa7",
+    "couponCode": "未提供",
+    "startingPrice": "15元/月",
+    "startingPriceNum": 15,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "光年梯参考起步价 15元/月，建档标注线路为 IEPL，协议为 VLESS，当前资料未提供优惠码。适合将月预算控制在 15 元左右、关注常规 IEPL 标注方案的用户。",
+    "suitableScenarios": ["15 元档月付比较", "日常办公与查阅", "中低频稳定备用"],
+    "advantages": [
+      "参考起步价 15元/月，位于 8 元入门档与 20 元+ 档位之间",
+      "标注支持 IEPL 线路架构与 VLESS 协议",
+      "未提供额外优惠码，定价信息直接，便于按标价做基础预算"
+    ],
+    "limitations": [
+      "当前未提供可用优惠码，购买时需以官网实际活动价为准",
+      "套餐包含流量、倍率与地区节点列表尚待官网实时核查",
+      "未经独立测速，无法保证具体流媒体或 AI 服务访问成功率"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "ermaoyun",
+    "name": "二猫云",
+    "rank": 9,
+    "featured": false,
+    "officialUrl": "https://server.ermaotztz3.homes/#/?code=Vf45aB7S",
+    "couponCode": "未提供",
+    "startingPrice": "25元/月",
+    "startingPriceNum": 25,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "二猫云建档参考起步价 25元/月，标注线路为 IEPL，协议支持 VLESS，当前未提供优惠码。属于本库较高起步价档位，建议对照其套餐流量与倍率为核心核验点。",
+    "suitableScenarios": ["中高预算比选", "按流量性价比核验", "多套餐档位对比"],
+    "advantages": [
+      "参考起步价 25元/月，定位清晰面向中高预算用户",
+      "标注采用 IEPL 线路与 VLESS 协议，便于统一配置",
+      "如官网提供大流量入门包，可能降低高频用户的折算单价（待核验）"
+    ],
+    "limitations": [
+      "起步月费高于 8–15 元档位，且当前未提供优惠码",
+      "是否物有所值需结合实测带宽、晚高峰连续性与具体流量额度判断",
+      "当前建档不含退款政策与历史在线率记录"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "guangsuyun",
+    "name": "光速云",
+    "rank": 10,
+    "featured": false,
+    "officialUrl": "https://hu8jnfv.gsyvipaff.com/#/?code=vELLETdq",
+    "couponCode": "未提供",
+    "startingPrice": "24元/月",
+    "startingPriceNum": 24,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "光速云参考起步价 24元/月，提交资料标注线路为 IPLC专线，协议为 VLESS，当前未提供优惠码。适合对 IPLC 线路标注感兴趣且预算在 20–25 元区间的用户。",
+    "suitableScenarios": ["IPLC 标注对比", "远程协同候选", "中高价位月付核验"],
+    "advantages": [
+      "建档标注采用 IPLC专线 架构，并支持 VLESS 协议",
+      "参考起步价 24元/月，处于本库 IPLC 标注服务的中高区间",
+      "参数简洁，便于与同为 20–25 元档的 IPLC 标注品牌横向对照"
+    ],
+    "limitations": [
+      "未提供优惠码，入门账面门槛高于 8–15 元档",
+      "标注 IPLC专线 不等同于独享物理带宽，具体共享复用与倍率待核实",
+      "实际端到端延迟与丢包表现未经独立实验室验证"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "muguangjiasu",
+    "name": "暮光加速",
+    "rank": 11,
+    "featured": false,
+    "officialUrl": "https://njn.twilightaff.com/#/?code=AwUDlUfF",
+    "couponCode": "mm88",
+    "startingPrice": "20元/月",
+    "startingPriceNum": 20,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "暮光加速参考起步价 20元/月，建档标注线路为 IPLC专线，协议支持 VLESS，并提供优惠码 mm88。适合在 20 元预算档对比不同 IPLC 标注服务的用户。",
+    "suitableScenarios": ["20 元档 IPLC 对比", "有优惠码方案筛选", "日常办公与视频核验"],
+    "advantages": [
+      "参考起步价 20元/月，是本库 IPLC 标注服务的常见基准价位",
+      "标注采用 IPLC专线 与 VLESS 协议",
+      "提供优惠码 mm88（具体适用周期与折扣率需在结算页确认）"
+    ],
+    "limitations": [
+      "套餐真实流量配额、重置周期与设备并发数量待核验",
+      "缺乏长期跨运营商实测采样，晚高峰波动情况未验证",
+      "优惠码 mm88 的有效期限需下单前实测确认"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "xingdaomeng",
+    "name": "星岛梦",
+    "rank": 12,
+    "featured": false,
+    "officialUrl": "https://rweqr.xdmttt4.click/#/?code=lSVhHFnY",
+    "couponCode": "未提供",
+    "startingPrice": "20元/月",
+    "startingPriceNum": 20,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "星岛梦参考起步价 20元/月，建档标注线路为 IPLC专线，协议为 VLESS，当前未提供优惠码。可与同价位的 IPLC 标注品牌一并列入候选对比表。",
+    "suitableScenarios": ["20 元预算带横向比对", "IPLC 标注备选", "月付验证使用"],
+    "advantages": [
+      "参考起步价 20元/月，处于本库中端常见价位",
+      "建档标注线路为 IPLC专线，协议为 VLESS",
+      "适合搭配单月试错策略与其他 20 元档品牌客观对比"
+    ],
+    "limitations": [
+      "当前未提供优惠码，需以官网实时套餐标价为准",
+      "实际落地区域、节点倍率及并发设备限制尚待核实",
+      "尚未建立独立实测报告，不作速度或解锁承诺"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "feiv",
+    "name": "飞V",
+    "rank": 13,
+    "featured": false,
+    "officialUrl": "https://xz.flyvaff.com/#/?code=MfoDYZhb",
+    "couponCode": "fly1111",
+    "startingPrice": "25元/月",
+    "startingPriceNum": 25,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "飞V 参考起步价 25元/月，标注线路为 IEPL，支持 VLESS 协议，附带优惠码 fly1111。定位在 25 元中高起步档位，建议关注折后月付单价与实际流量比。",
+    "suitableScenarios": ["中高预算 IEPL 对比", "核算折后单价", "长期备选考察"],
+    "advantages": [
+      "建档标注为 IEPL 线路与 VLESS 协议，主流客户端易于导入",
+      "提供优惠码 fly1111，可能降低首次下单成本（需核验条件）",
+      "与二猫云同属 25 元参考起步档，便于同价位横评"
+    ],
+    "limitations": [
+      "参考起步价 25元/月高于本库中位数，入门成本相对偏高",
+      "优惠码 fly1111 是否为限时活动或仅限新户待核实",
+      "实测带宽、丢包率与流媒体支持状况尚待验证"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "bianyuanjiedian",
+    "name": "边缘节点",
+    "rank": 14,
+    "featured": false,
+    "officialUrl": "https://wep.edgenovaaff.com/#/?code=papME7sh",
+    "couponCode": "xk808",
+    "startingPrice": "22元/月",
+    "startingPriceNum": 22,
+    "routeType": "未提供",
+    "protocol": "VLESS",
+    "description": "边缘节点参考起步价 22元/月，支持 VLESS 协议，附带优惠码 xk808，当前提交资料未提供具体线路架构类型。建议购买前重点向官网核实传输线路类型与节点结构。",
+    "suitableScenarios": ["核验线路前先比价", "VLESS 客户端兼容场景", "按需月付考察"],
+    "advantages": [
+      "参考起步价 22元/月，处于中端预算区间",
+      "协议标注为 VLESS，兼容多数现代跨平台代理工具",
+      "提供优惠码 xk808 供结算核验"
+    ],
+    "limitations": [
+      "建档资料未提供线路架构类型（IEPL/IPLC/公网中转待自行核实）",
+      "未核实线路类型前难以与其他专线标注品牌直接对标性价比",
+      "速度、稳定性、流量倍率及退款细则均未经独立验证"
+    ],
+    "verificationStatus": "基础建档完成（线路类型未提供，参考起步价与协议来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "lingdongyun",
+    "name": "灵动云",
+    "rank": 15,
+    "featured": false,
+    "officialUrl": "https://xv.lingdongaff.com/#/?code=o90hdEVFl",
+    "couponCode": "ld888",
+    "startingPrice": "20元/月",
+    "startingPriceNum": 20,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "灵动云参考起步价 20元/月，建档标注线路为 IPLC专线，协议为 VLESS，并提供优惠码 ld888。在 20 元 IPLC 标注组中具备明确的优惠码信息。",
+    "suitableScenarios": ["20 元档 IPLC 选型", "优惠码折后比价", "多端 VLESS 接入"],
+    "advantages": [
+      "参考起步价 20元/月，位于中端基准价位",
+      "建档标注采用 IPLC专线 架构与 VLESS 协议",
+      "提供优惠码 ld888，便于核对实际折后费用"
+    ],
+    "limitations": [
+      "未核实入口城市分布、高倍率节点计费规则及设备上限",
+      "缺乏长期连续测速数据，实际晚高峰表现待自行验证",
+      "优惠码 ld888 适用范围与退款政策以官网实时条款为准"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "shunyun",
+    "name": "瞬云",
+    "rank": 16,
+    "featured": false,
+    "officialUrl": "https://ddd.jichang.best/#/register?code=weN73kGq",
+    "couponCode": "未提供",
+    "startingPrice": "20元/月",
+    "startingPriceNum": 20,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "瞬云参考起步价 20元/月，建档标注线路为 IPLC专线，协议支持 VLESS，当前未提供优惠码。建议与同为 20 元档的 IPLC 标注品牌对照流量额度和退款条款。",
+    "suitableScenarios": ["20 元 IPLC 候选", "关注专线标注对比", "月付试错核验"],
+    "advantages": [
+      "参考起步价 20元/月，定价处于本库 IPLC 标注品牌中游",
+      "建档标注采用 IPLC专线 与 VLESS 协议",
+      "参数规范清晰，适合作为同档横评样本"
+    ],
+    "limitations": [
+      "当前未提供优惠码，以官网实时标价为准",
+      "实际电路结构、峰值吞吐及丢包数据未经独立核验",
+      "售前需自行核对流量重置日及是否支持月付退款"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "sujie",
+    "name": "速界",
+    "rank": 17,
+    "featured": false,
+    "officialUrl": "https://pygllc.speedworldaff.cc/#/?code=ll8LjYBJ",
+    "couponCode": "sujie80",
+    "startingPrice": "15元/月",
+    "startingPriceNum": 15,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "速界参考起步价 15元/月，标注线路为 IPLC专线，协议支持 VLESS，并提供优惠码 sujie80。在本库标注 IPLC专线 的品牌中属于较低起步价档位。",
+    "suitableScenarios": ["15 元档 IPLC 对比", "性价比账本核验", "低成本专线体验"],
+    "advantages": [
+      "参考起步价 15元/月，是本库 IPLC 标注组中门槛较低的选项之一",
+      "建档标注采用 IPLC专线 架构与 VLESS 协议",
+      "提供优惠码 sujie80（具体折扣规则以结算页为准）"
+    ],
+    "limitations": [
+      "低起步价 IPLC 标注套餐的真实流量配额与带宽上限需重点核查",
+      "未经过独立实验室连续测速，晚高峰稳态待实测",
+      "优惠码 sujie80 有效期与是否循环生效待核验"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "langwang",
+    "name": "浪网",
+    "rank": 18,
+    "featured": false,
+    "officialUrl": "https://sa.wavenetaff.com/#/?code=SYKgKyc7",
+    "couponCode": "lw888",
+    "startingPrice": "30元/月",
+    "startingPriceNum": 30,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "浪网参考起步价 30元/月，建档标注线路为 IPLC专线，协议支持 VLESS，附带优惠码 lw888。为本库参考起步价最高的档位，建议重点核实大流量配额、并发数与售后保障。",
+    "suitableScenarios": ["高预算专线候选", "大流量档位对比", "企业或重度场景核验"],
+    "advantages": [
+      "建档标注为 IPLC专线 架构与 VLESS 协议",
+      "提供优惠码 lw888，可核查是否能抵消部分高起步月费",
+      "高价位档通常需提供更明确的服务配额（待官网实核）"
+    ],
+    "limitations": [
+      "参考起步价 30元/月为本库最高，入门试用财务成本相对较高",
+      "价格高并不自动等同于体验更优，仍需实测与对照流量倍率",
+      "当前建档资料不包含独立测速报告、SLA 或退款条款"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "tiziyun",
+    "name": "梯子云",
+    "rank": 19,
+    "featured": false,
+    "officialUrl": "https://hz.ladderaff.com/#/?code=F0toRraB",
+    "couponCode": "2hy85",
+    "startingPrice": "25元/月",
+    "startingPriceNum": 25,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "梯子云参考起步价 25元/月，建档标注线路为 IPLC专线，协议为 VLESS，附带优惠码 2hy85。位于 25 元中高预算档，适合与同档位 IPLC 标注服务对比单位流量价格。",
+    "suitableScenarios": ["25 元档 IPLC 对比", "折后月费核算", "中高价位候选"],
+    "advantages": [
+      "建档标注采用 IPLC专线 架构与 VLESS 协议",
+      "提供优惠码 2hy85 供下单页验证使用",
+      "25 元档定位清晰，便于与二猫云、飞V等品牌横向比较"
+    ],
+    "limitations": [
+      "入门月费高于 8–15 元及 20 元档，需核验实际配额是否匹配溢价",
+      "节点覆盖地区、倍率结构及设备并发上限尚未独立核验",
+      "无公开连续稳定性测试记录，建议先月付验证"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "kunpengjiasu",
+    "name": "鲲鹏加速",
+    "rank": 20,
+    "featured": false,
+    "officialUrl": "https://kunpengjiasu.com/#/register?code=oBWoiCcv",
+    "couponCode": "未提供",
+    "startingPrice": "15元/月",
+    "startingPriceNum": 15,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "鲲鹏加速参考起步价 15元/月，建档标注线路为 IPLC专线，协议支持 VLESS，当前未提供优惠码。与速界同属 15 元档 IPLC 标注服务，适合预算在 15 元左右的用户对比。",
+    "suitableScenarios": ["15 元预算 IPLC 对比", "常规办公与查阅", "月付初步测试"],
+    "advantages": [
+      "参考起步价 15元/月，处于本库 IPLC 标注组中较低门槛区间",
+      "建档标注为 IPLC专线 与 VLESS 协议",
+      "标价直观，无优惠码依赖，便于直接纳入预算账本"
+    ],
+    "limitations": [
+      "当前未提供可用优惠码",
+      "低起步价 IPLC 标注服务实际是否限速、倍率如何需购前确认",
+      "未经独立实验室测速，跨运营商与 AI 访问表现待核实"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "shanyue",
+    "name": "闪跃",
+    "rank": 21,
+    "featured": false,
+    "officialUrl": "https://koolykh88.flashleapaff.com/#/?code=vIqdvntr",
+    "couponCode": "shanyue",
+    "startingPrice": "24元/月",
+    "startingPriceNum": 24,
+    "routeType": "IEPL",
+    "protocol": "VLESS",
+    "description": "闪跃参考起步价 24元/月，建档标注线路为 IEPL，协议为 VLESS，并提供优惠码 shanyue。适合在中高预算档对比不同 IEPL 标注品牌并核查折后月费的用户。",
+    "suitableScenarios": ["24 元档横向比价", "关注 IEPL 标注", "有优惠码方案筛选"],
+    "advantages": [
+      "建档标注采用 IEPL 线路架构与 VLESS 协议",
+      "提供优惠码 shanyue，有助于评估实际首购费用",
+      "与光速云、隐形人同属 24 元参考起步档，对比基准清晰"
+    ],
+    "limitations": [
+      "参考起步价 24元/月偏高，需结合总流量与倍率计算真实单 GB 价格",
+      "优惠码 shanyue 适用套餐与续费规则需在官网核实",
+      "尚未获取独立 24 小时测速与丢包统计"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "yinxingren",
+    "name": "隐形人",
+    "rank": 22,
+    "featured": false,
+    "officialUrl": "https://lw.invisibleaff.com/#/?code=8msgQBgl",
+    "couponCode": "yxr888",
+    "startingPrice": "24元/月",
+    "startingPriceNum": 24,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "隐形人参考起步价 24元/月，建档标注线路为 IPLC专线，协议支持 VLESS，并提供优惠码 yxr888。位于 24 元中高预算档，适合与光速云、闪跃等品牌做同价位对照。",
+    "suitableScenarios": ["24 元档 IPLC 对比", "优惠码核验比价", "中高价位月付考察"],
+    "advantages": [
+      "建档标注采用 IPLC专线 架构与 VLESS 协议",
+      "提供优惠码 yxr888 供下单时验证折扣",
+      "价位与线路标注信息完整，便于录入预算对比"
+    ],
+    "limitations": [
+      "参考起步价 24元/月，相对入门档财务门槛较高",
+      "未披露真实峰值吞吐、并发设备上限及倍率细则",
+      "缺少独立测速与售后历史记录，建议购前月付验证"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  },
+  {
+    "id": "yuntu",
+    "name": "云图",
+    "rank": 23,
+    "featured": false,
+    "officialUrl": "https://super.ytjcok.org/#/register?code=BKvuyYJI",
+    "couponCode": "未提供",
+    "startingPrice": "20元/月",
+    "startingPriceNum": 20,
+    "routeType": "IPLC专线",
+    "protocol": "VLESS",
+    "description": "云图参考起步价 20元/月，建档标注线路为 IPLC专线，协议支持 VLESS，当前未提供优惠码。属于本库 20 元档 IPLC 标注服务之一，建议结合实际套餐流量与条款进行横向筛选。",
+    "suitableScenarios": ["20 元档 IPLC 对比", "标准月付考察", "多品牌备选池"],
+    "advantages": [
+      "参考起步价 20元/月，处于本库中端主流价格区间",
+      "建档标注为 IPLC专线 架构与 VLESS 协议",
+      "参数清晰，易于与同价位星岛梦、瞬云、暮光加速等对比"
+    ],
+    "limitations": [
+      "当前未提供可用优惠码",
+      "实际晚高峰表现、流媒体与 AI 访问可用性未经独立验证",
+      "购前需自行核验设备数限制、流量重置机制及退款规则"
+    ],
+    "verificationStatus": "基础建档完成（参考起步价与标注线路来自提交资料，尚未经独立实验室连续实测，具体以官网实时页面为准）"
+  }
+]

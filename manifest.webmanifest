@@ -1,0 +1,16 @@
+{
+  "name": "机场省钱网",
+  "short_name": "省钱网",
+  "description": "机场省钱网围绕机场推荐、2027机场推荐、机场排行榜、机场测评、便宜机场推荐、好用机场推荐、梯子推荐、2027梯子推荐、机场价格对比与机场线路推荐十大主题，提供 23 家统一档案、20 篇核心研究问题、低预算风险专题、IEPL/IPLC 与 VLESS/Reality 技术指南、AI 工具导航及六端客户端教程。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F6FA",
+  "theme_color": "#0F213E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
