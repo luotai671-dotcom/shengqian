@@ -137,6 +137,64 @@ export function onRequest(context) {
 }
 `;
   fs.writeFileSync(path.join(FUNCTIONS_GO_DIR, '[id].js'), cfFunctionCode, 'utf8');
+
+  const workerCode = `const REDIRECTS = ${JSON.stringify(redirectMap, null, 2)};
+const BLOCKED_PREFIXES = ['/src/', '/server/', '/scripts/', '/docs/', '/dist/', '/functions/'];
+const BLOCKED_EXACT = new Set(['/package.json', '/package-lock.json', '/.gitignore', '/worker.js', '/wrangler.jsonc']);
+
+function notFound() {
+  return new Response('Not Found', {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+      'X-Robots-Tag': 'noindex, nofollow'
+    }
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    let decodedPath = pathname;
+    try {
+      decodedPath = decodeURIComponent(pathname);
+    } catch {
+      return notFound();
+    }
+
+    if (
+      BLOCKED_EXACT.has(decodedPath) ||
+      BLOCKED_PREFIXES.some((prefix) => decodedPath === prefix.slice(0, -1) || decodedPath.startsWith(prefix)) ||
+      decodedPath.includes('offline-go-map') ||
+      decodedPath.includes('go-redirects') ||
+      decodedPath.includes('services.json')
+    ) {
+      return notFound();
+    }
+
+    const goMatch = decodedPath.match(/^\\/go\\/([^/]+)\\/?$/);
+    if (goMatch) {
+      const target = REDIRECTS[goMatch[1].trim()];
+      if (!target) {
+        return notFound();
+      }
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: target,
+          'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+          'Referrer-Policy': 'no-referrer',
+          'X-Robots-Tag': 'noindex, nofollow'
+        }
+      });
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
+`;
+  fs.writeFileSync(path.join(ROOT, 'worker.js'), workerCode, 'utf8');
 }
 
 function renderRelatedButtons(links, id = 'related-topics') {
@@ -2555,6 +2613,8 @@ function syncDistToRoot() {
     '.gitignore',
     'package.json',
     'package-lock.json',
+    'worker.js',
+    'wrangler.jsonc',
     '.git',
     'node_modules'
   ]);
